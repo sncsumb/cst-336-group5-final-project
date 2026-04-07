@@ -12,17 +12,17 @@ app.use(express.urlencoded({extended:true}));
 
 //setting up database connection pool
 const pool = mysql.createPool({
-    host: "bbj31ma8tye2kagi.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
-    user: "cto7bfiig0mvtgsm",
-    password: "ykkxsnur54eqhvn4",
-    database: "cpersmr9a3j28s5s",
+    host: "x71wqc4m22j8e3ql.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
+    user: "ctghj7fkegkrsvax",
+    password: "ibo5o6vvltjnch02",
+    database: "bnfxy24dpjwt60cb",
     connectionLimit: 10,
     waitForConnections: true
 });
 
 //routes
 app.get('/', (req, res) => {
-   res.send('Hello Express app!')
+   res.send('index')
 });
 
 app.get("/dbTest", async(req, res) => {
@@ -39,4 +39,4 @@ app.listen(3000, ()=>{
     console.log("Express server running")
 })
 
-// FOR SERENA
+

@@ -16,13 +16,13 @@ INSERT INTO `users` (`userId`, `firstName`, `lastName`, `userName`) VALUES
 
 DROP TABLE IF EXISTS `user_recipes`;
 CREATE TABLE `user_recipes` (
-`uRecipeId` mediumint(9) NOT NULL AUTO_INCREMENT,
+`recipeId` mediumint(9) NOT NULL AUTO_INCREMENT,
 `recipeName` varchar(200) COLLATE utf8_unicode_ci NOT NULL,
 `userId` smallint(6) NOT NULL,
 `ingredients` varchar(500) COLLATE utf8_unicode_ci NOT NULL,
 `instructions` varchar(500) COLLATE utf8_unicode_ci NOT NULL,
 `dateCreated` DATETIME DEFAULT CURRENT_TIMESTAMP,
-PRIMARY KEY (`uRecipeId`),
+PRIMARY KEY (`recipeId`),
 CONSTRAINT fk_name FOREIGN KEY (userId) 
 REFERENCES users(id)
 ON DELETE CASCADE
@@ -31,3 +31,16 @@ INSERT INTO `user_recipes` (`uRecipeId`, `recipeName`, `userId`, `ingredients`, 
 (1, 'recipe1', 1, 'ingredients', 'instructions'),
 (2, 'recipe2', 1, 'ingredients2', 'instructions2'),
 (3, 'recipe3', 2, 'ingredients3', 'instructions3');
+
+DROP TABLE IF EXISTS `user_reviews`;
+CREATE TABLE `user_reviews ` (
+    `reviewId` mediumint(9) NOT NULL AUTO_INCREMENT,
+    `userId` smallint(6) NOT NULL,
+    `recipeId` smallint(6) NOT NULL,
+    `comment` varchar(500) COLLATE utf8_unicode_ci NOT NULL,
+    `rating` smallint(6) NOT NULL
+    PRIMARY KEY (`reviewId`),
+    CONSTRAINT fk_name FOREIGN KEY (userId) 
+    REFERENCES users(id)
+    ON DELETE CASCADE
+)
