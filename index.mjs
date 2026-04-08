@@ -22,7 +22,19 @@ const pool = mysql.createPool({
 
 //routes
 app.get('/', (req, res) => {
-   res.render('index')
+   res.render('index');
+});
+
+app.get('/about', (req, res) => {
+   res.render('about');
+});
+
+app.get('/user-recipes-list', (req, res) => {
+   res.render('user-recipes-list');
+});
+
+app.get('/user-recipes-creation', (req, res) => {
+   res.render('user-recipes-creation');
 });
 
 app.get("/dbTest", async(req, res) => {

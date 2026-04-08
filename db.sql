@@ -19,26 +19,26 @@ CREATE TABLE `user_recipes` (
 `recipeId` mediumint(9) NOT NULL AUTO_INCREMENT,
 `recipeName` varchar(200) COLLATE utf8_unicode_ci NOT NULL,
 `userId` smallint(6) NOT NULL,
-`ingredients` varchar(500) COLLATE utf8_unicode_ci NOT NULL,
-`instructions` varchar(500) COLLATE utf8_unicode_ci NOT NULL,
+`ingredients` json NOT NULL,
+`instructions` json NOT NULL,
 `dateCreated` DATETIME DEFAULT CURRENT_TIMESTAMP,
 PRIMARY KEY (`recipeId`),
 CONSTRAINT fk_name FOREIGN KEY (userId) 
 REFERENCES users(id)
 ON DELETE CASCADE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-INSERT INTO `user_recipes` (`uRecipeId`, `recipeName`, `userId`, `ingredients`, `instructions`) VALUES
-(1, 'recipe1', 1, 'ingredients', 'instructions'),
-(2, 'recipe2', 1, 'ingredients2', 'instructions2'),
-(3, 'recipe3', 2, 'ingredients3', 'instructions3');
+INSERT INTO `user_recipes` (`recipeId`, `recipeName`, `userId`, `ingredients`, `instructions`) VALUES
+(1, 'recipe1', 1, '[{"measurement": 2, "units": "oz", "ingredient": "chicken"}]', '["rub chicken with salt", "sear the chicken"]'),
+(2, 'recipe2', 1, '[{"measurement": 2, "units": "oz", "ingredient": "chicken"},{"measurement": 3, "units": "tbsp", "ingredient": "soy sauce"}]', '["rub chicken with salt", "sear the chicken"]'),
+(3, 'recipe3', 2, '[{"measurement": 2, "units": "", "ingredient": "eggs"}]', '["scramble the eggs", "add salt and pepper"]');
 
 DROP TABLE IF EXISTS `user_reviews`;
-CREATE TABLE `user_reviews ` (
+CREATE TABLE `user_reviews` (
     `reviewId` mediumint(9) NOT NULL AUTO_INCREMENT,
     `userId` smallint(6) NOT NULL,
     `recipeId` smallint(6) NOT NULL,
     `comment` varchar(500) COLLATE utf8_unicode_ci NOT NULL,
-    `rating` smallint(6) NOT NULL
+    `rating` smallint(6) NOT NULL,
     PRIMARY KEY (`reviewId`),
     CONSTRAINT fk_name FOREIGN KEY (userId) 
     REFERENCES users(id)

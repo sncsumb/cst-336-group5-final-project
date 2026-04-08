@@ -1,9 +1,35 @@
 <%- include('partials/header.ejs') %>
+<link rel="stylesheet" href="/css/styles.css"/>
 
 <body>
-<%- include('partials/nav.ejs') %>
-    
-    <h1></h1>
+    <main>
+        <%- include('partials/nav.ejs') %>
+
+        <!-- Header -->
+        <div class="header-container">
+            <div id="header-text-container">
+                <h1>Create and Explore Recipes</h1>
+                <p>Explore different recipes or create your own by joining today!</p>
+                <button class="browse-btn">Browse Recipes ></button>
+            </div>
+            <img src="/img/header-img-1.png" id="image-header">
+        </div>
+        <!-- Description -->
+        <div class="description-container">
+            <div class="description-item">
+                <h3>Discover Recipes</h3>
+                <p>View different reipes and their nutritional values</p>
+            </div>
+            <div class="description-item">
+                <h3>Review Recipes</h3>
+                <p>Add a review to any recipes to help improve the recipe community</p>
+            </div>
+            <div class="description-item">
+                <h3>Create Recipes</h3>
+                <p>Create your own recipes and share with other users</p>
+            </div>
+        </div> 
+    </main>
     
 </body>
 </html>
