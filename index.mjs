@@ -63,10 +63,6 @@ app.get("/userRecipes/view", async function(req, res) {
    res.render("viewUserRecipe", {"recipeInfo":rows});
 });
 
-// app.get("/viewUserRecipe"), (req, res) => {
-//    res.render('viewUserRecipe');
-// }
-
 app.get("/dbTest", async(req, res) => {
    try {
         const [rows] = await pool.query("SELECT CURDATE()");

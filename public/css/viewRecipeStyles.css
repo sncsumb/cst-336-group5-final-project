@@ -1,0 +1,38 @@
+.recipe-grid-container {
+    display:grid;
+    grid-template-columns: auto auto auto;
+    gap: 30px;
+    padding: 10px;
+    width: 100%;
+}
+
+.recipe-grid-items {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+.flex-container {
+    text-align: left;
+    margin: 10px;
+}
+
+#ingredients {
+    background-color: #D9D9D9;
+    width: 400px;
+}
+
+#instructions {
+    background-color: white;
+    width: 830px;
+}
+
+/* TEXT */
+#steps {
+    color: #70C057;
+    font-family: "Jost", sans-serif;
+    font-optical-sizing: auto;
+    font-weight:600;
+    font-style: normal;
+    font-size: 32px;
+}

@@ -8,6 +8,15 @@ h1 {
     margin-bottom: -15px;
 }
 
+h2 {
+    font-family: "Jost", sans-serif;
+    font-optical-sizing: auto;
+    font-weight:500;
+    font-style: normal;
+    font-size: 30px;
+    letter-spacing: 10%;
+}
+
 h3 {
     font-family: "Jost", sans-serif;
     font-optical-sizing: auto;

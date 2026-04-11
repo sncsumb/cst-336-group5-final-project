@@ -13,20 +13,31 @@
             <img src="/img/header-img.png" id="image-header">
         </div>
 
-        <div class="recipe-container">
-            <div id="ingredients">
+        <div class="recipe-grid-container">
+            <div id="ingredients" class="recipe-grid-items">
                 <h2>Ingredients</h2>
-                <% for (ingredient of recipeInfo[0].ingredients) { %>
-                    <%=ingredient.measurement%>
-                    <%=ingredient.units%>
-                    <%=ingredient.ingredient%>
-                <% } %>
+                <hr>
+                    <% for (ingredient of recipeInfo[0].ingredients) { %>
+                        <div class="flex-container">
+                            <p>
+                                <%=ingredient.measurement%>
+                                <%=ingredient.units%>
+                                <%=ingredient.ingredient%>
+                            </p>
+                            <br>
+                        </div>
+                    <% } %>
             </div>
-            <div id="instructions">
+
+            <div id="instructions" class="recipe-grid-items">
                 <h2>Instructions</h2>
+                <hr>
                 <% for (let i=0; i < recipeInfo[0].instructions.length; i++) { %>
-                    <%=i+1%>
-                    <%=recipeInfo[0].instructions[i]%>
+                    <div class="flex-container">
+                        <div id="steps"><%=i+1%>.</div>
+                        <p><%=recipeInfo[0].instructions[i]%><p>
+                        <br>
+                    </div>
                 <% } %>
             </div>
         </div>
