@@ -37,6 +37,10 @@ app.get('/user-recipes-creation', (req, res) => {
    res.render('user-recipes-creation');
 });
 
+// app.post()
+
+// app.delete()
+
 app.get("/dbTest", async(req, res) => {
    try {
         const [rows] = await pool.query("SELECT CURDATE()");

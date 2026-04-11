@@ -27,7 +27,7 @@ CONSTRAINT fk_name FOREIGN KEY (userId)
 REFERENCES users(id)
 ON DELETE CASCADE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-INSERT INTO `user_recipes` (`recipeId`, `recipeName`, `userId`, `ingredients`, `instructions`) VALUES
+INSERT INTO `user_recipes` (`recipeId`, `recipeName`, `userId`, `ingredients`, `instructions`, `image`) VALUES
 (1, 'recipe1', 1, '[{"measurement": 2, "units": "oz", "ingredient": "chicken"}]', '["rub chicken with salt", "sear the chicken"]'),
 (2, 'recipe2', 1, '[{"measurement": 2, "units": "oz", "ingredient": "chicken"},{"measurement": 3, "units": "tbsp", "ingredient": "soy sauce"}]', '["rub chicken with salt", "sear the chicken"]'),
 (3, 'recipe3', 2, '[{"measurement": 2, "units": "", "ingredient": "eggs"}]', '["scramble the eggs", "add salt and pepper"]');
