@@ -29,12 +29,21 @@ app.get('/about', (req, res) => {
    res.render('about');
 });
 
-app.get('/user-recipes-list', (req, res) => {
-   res.render('user-recipes-list');
+// Display the list of user made recipes
+app.get('/userRecipes', async function(req, res) {
+   let sql = `SELECT recipeName, image
+   FROM user_recipes
+   ORDER BY dateCreated`;
+   const [rows] = await pool.query(sql);
+   res.render('userRecipes', {"userRecipes":rows});
 });
 
-app.get('/user-recipes-creation', (req, res) => {
-   res.render('user-recipes-creation');
+app.post('/userRecipe/new', (req, res) => {
+
+})
+
+app.get('/newUserRecipe', (req, res) => {
+   res.render('newUserRecipe');
 });
 
 // app.post()
