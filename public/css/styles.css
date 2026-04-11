@@ -73,7 +73,6 @@ nav a {
     flex-direction: row;
     justify-content: space-between;
     background-color: #322D2D;
-    /* width: 1300px; */
     max-width: 100%;
 }
 #header-text-container {
