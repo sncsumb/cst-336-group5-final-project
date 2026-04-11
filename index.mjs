@@ -31,24 +31,41 @@ app.get('/about', (req, res) => {
 
 // Display the list of user made recipes
 app.get('/userRecipes', async function(req, res) {
-   let sql = `SELECT recipeName, image
+   let sql = `SELECT *
    FROM user_recipes
    ORDER BY dateCreated`;
    const [rows] = await pool.query(sql);
    res.render('userRecipes', {"userRecipes":rows});
 });
 
-app.post('/userRecipe/new', (req, res) => {
-
-})
-
-app.get('/newUserRecipe', (req, res) => {
-   res.render('newUserRecipe');
+app.get('/userRecipes/new', (req, res) => {
+   res.render("newUserRecipe");
 });
 
-// app.post()
+app.post('/userRecipes/new', async function(req, res) {
+   res.render("newUserRecipe", {"message": "Recipe added!"});
+});
 
-// app.delete()
+app.get('/userRecipes/edit', async function(req, res) {
+
+});
+
+
+app.get("/userRecipes/view", async function(req, res) {
+   let recipeId = req.query.recipeId; //receive recipe name when clicking on the recipe
+   console.log(recipeId);
+   let sql = `SELECT *
+      FROM user_recipes
+      WHERE recipeId = ${recipeId}`;
+   const [rows] = await pool.query(sql);
+   console.log(rows);
+   console.log(rows[0].ingredients[0]);
+   res.render("viewUserRecipe", {"recipeInfo":rows});
+});
+
+// app.get("/viewUserRecipe"), (req, res) => {
+//    res.render('viewUserRecipe');
+// }
 
 app.get("/dbTest", async(req, res) => {
    try {

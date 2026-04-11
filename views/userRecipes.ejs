@@ -21,11 +21,12 @@
     <div id="recipe-container">
             <% for (i=0; i < userRecipes.length; i++) { %>
                 <div id="recipe-items">
+                    <a href="/userRecipes/view?recipeId=<%=userRecipes[i].recipeId%>">
                     <%=userRecipes[i].recipeName%><br>
                     <img src="<%= userRecipes[i].image%>" id="recipe-img"><br>
                     <div id="recipe-updates">
-                        <a href="/userRecipes/edit?recipe=<%=userRecipes[i].recipeId%>">EDIT</a>
-                        <a href="/userRecipes/delete?recipe=<%=userRecipes[i].recipeId%>">DELETE</a>
+                        <a href="/userRecipes/edit?recipeId=<%=userRecipes[i].recipeId%>">EDIT</a>
+                        <a href="/userRecipes/delete?recipeId=<%=userRecipes[i].recipeId%>">DELETE</a>
                     </div>
                 </div>
             <% } %>    
