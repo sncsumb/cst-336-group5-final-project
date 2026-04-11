@@ -8,6 +8,15 @@ h1 {
     margin-bottom: -15px;
 }
 
+h2 {
+    font-family: "Jost", sans-serif;
+    font-optical-sizing: auto;
+    font-weight:500;
+    font-style: normal;
+    font-size: 30px;
+    letter-spacing: 10%;
+}
+
 h3 {
     font-family: "Jost", sans-serif;
     font-optical-sizing: auto;
@@ -60,7 +69,7 @@ nav {
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
-    font-size: 20px;
+    font-size: 17px;
 }
 
 nav a {
@@ -73,7 +82,6 @@ nav a {
     flex-direction: row;
     justify-content: space-between;
     background-color: #322D2D;
-    /* width: 1300px; */
     max-width: 100%;
 }
 #header-text-container {

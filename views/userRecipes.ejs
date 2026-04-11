@@ -1,0 +1,39 @@
+
+<%- include('partials/header.ejs') %>
+<link rel="stylesheet" href="/css/recipesStyles.css"/>
+
+<body>
+    <main>
+    <%- include('partials/nav.ejs') %>
+    <div class="header-container">
+        <div id="header-text-container">
+            <h1>My Recipes</h1>
+            <p>Below are your created recipes! Organize all your recipes here.</p>
+        </div>
+        <img src="/img/header-img.png" id="image-header">
+    </div>
+
+    <form action="/userRecipes/new">
+        <button>Add New Recipe</button>
+    </form>
+
+    <!-- List User Recipes -->
+    <div id="recipe-container">
+            <% for (i=0; i < userRecipes.length; i++) { %>
+                <div id="recipe-items">
+                    <a href="/userRecipes/view?recipeId=<%=userRecipes[i].recipeId%>">
+                    <%=userRecipes[i].recipeName%><br>
+                    <img src="<%= userRecipes[i].image%>" id="recipe-img"><br>
+                    <div id="recipe-updates">
+                        <a href="/userRecipes/edit?recipeId=<%=userRecipes[i].recipeId%>">EDIT</a>
+                        <a href="/userRecipes/delete?recipeId=<%=userRecipes[i].recipeId%>">DELETE</a>
+                    </div>
+                </div>
+            <% } %>    
+    </div>
+
+
+    </main>
+
+</body>
+</html>

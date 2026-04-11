@@ -1,7 +1,11 @@
+-- DATABASE FOR USERS, USER RECIPES, AND USER REVIEWS
+-- IF YOU NEED ANYTHING TO BE CHANGE, LET THE TEAM KNOW
+-- DO NOT EDIT WITHOUT LETTING OTHER TEAMMATES KNOW
 SET NAMES utf8;
 SET time_zone = '+00:00';
 SET foreign_key_checks = 0;
 SET sql_mode = 'NO_AUTO_VALUE_ON_ZERO';
+-- USERS TABLE
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
 `userId` mediumint(9) NOT NULL AUTO_INCREMENT,
@@ -13,25 +17,51 @@ PRIMARY KEY (`userId`)
 INSERT INTO `users` (`userId`, `firstName`, `lastName`, `userName`) VALUES
 (1, 'Cat', 'Meow', 'the_cat_cooks'),
 (2, 'Neko', 'Nyaa', 'neko_ocha');
-
+-- USER RECIPES TABLE
 DROP TABLE IF EXISTS `user_recipes`;
 CREATE TABLE `user_recipes` (
 `recipeId` mediumint(9) NOT NULL AUTO_INCREMENT,
 `recipeName` varchar(200) COLLATE utf8_unicode_ci NOT NULL,
 `userId` smallint(6) NOT NULL,
+`description` varchar(200) COLLATE utf8_unicode_ci NOT NULL,
 `ingredients` json NOT NULL,
 `instructions` json NOT NULL,
+`image` varchar(500) NOT NULL,
 `dateCreated` DATETIME DEFAULT CURRENT_TIMESTAMP,
 PRIMARY KEY (`recipeId`),
 CONSTRAINT fk_name FOREIGN KEY (userId) 
 REFERENCES users(id)
 ON DELETE CASCADE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-INSERT INTO `user_recipes` (`recipeId`, `recipeName`, `userId`, `ingredients`, `instructions`) VALUES
-(1, 'recipe1', 1, '[{"measurement": 2, "units": "oz", "ingredient": "chicken"}]', '["rub chicken with salt", "sear the chicken"]'),
-(2, 'recipe2', 1, '[{"measurement": 2, "units": "oz", "ingredient": "chicken"},{"measurement": 3, "units": "tbsp", "ingredient": "soy sauce"}]', '["rub chicken with salt", "sear the chicken"]'),
-(3, 'recipe3', 2, '[{"measurement": 2, "units": "", "ingredient": "eggs"}]', '["scramble the eggs", "add salt and pepper"]');
-
+INSERT INTO `user_recipes` (`recipeId`, `recipeName`, `userId`, `description`, `ingredients`, `instructions`, `image`) VALUES
+(1, 'recipe1', 1, 'a quick easy meal', '[{"measurement": 2, "units": "oz", "ingredient": "chicken"}]', 
+    '["rub chicken with salt", "sear the chicken"]',
+    'https://images.unsplash.com/photo-1633436375795-12b3b339712f?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'),
+(2, 'recipe2', 1, 'a quick easy meal', '[{"measurement": 2, "units": "oz", "ingredient": "chicken"},{"measurement": 3, 
+    "units": "tbsp", "ingredient": "soy sauce"}]', 
+    '["rub chicken with salt", "sear the chicken"]',
+    'https://images.unsplash.com/photo-1674315604997-bc5fcaa1ac32?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'),
+(3, 'recipe3', 2, 'a quick easy meal', '[{"measurement": 2, 
+    "units": "", "ingredient": "eggs"}]', 
+    '["scramble the eggs", "add salt and pepper"]',
+    'https://images.unsplash.com/photo-1633436375795-12b3b339712f?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'),
+(4, 'recipe4', 1, 'a quick easy meal', '[{"measurement": 2, 
+    "units": "", "ingredient": "eggs"}]', 
+    '["scramble the eggs", "add salt and pepper"]',
+    'https://images.unsplash.com/photo-1567529854970-ce2c4207e242?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'),
+(5, 'recipe5', 2, 'a quick easy meal', '[{"measurement": 2, 
+    "units": "", "ingredient": "eggs"}]', 
+    '["scramble the eggs", "add salt and pepper"]',
+    'https://images.unsplash.com/photo-1633436375795-12b3b339712f?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'),
+(6, 'recipe6', 2, 'a quick easy meal', '[{"measurement": 2, 
+    "units": "", "ingredient": "eggs"}]', 
+    '["scramble the eggs", "add salt and pepper"]',
+    'https://images.unsplash.com/photo-1633436375795-12b3b339712f?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'),
+(7, 'recipe7', 2, 'a quick easy meal', '[{"measurement": 2, 
+    "units": "", "ingredient": "eggs"}]', 
+    '["scramble the eggs", "add salt and pepper"]',
+    'https://images.unsplash.com/photo-1674315605007-8cc99e05c4c3?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+-- USER REVIEWS TABLE
 DROP TABLE IF EXISTS `user_reviews`;
 CREATE TABLE `user_reviews` (
     `reviewId` mediumint(9) NOT NULL AUTO_INCREMENT,

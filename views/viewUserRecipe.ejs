@@ -1,0 +1,47 @@
+<%- include('partials/header.ejs') %>
+<link rel="stylesheet" href="/css/viewRecipeStyles.css"/>
+<body>
+    <main>
+        <%- include('partials/nav.ejs') %>
+
+        <!-- Header -->
+        <div class="header-container">
+            <div id="header-text-container">
+                <h1><%=recipeInfo[0].recipeName%></h1>
+                <p><%=recipeInfo[0].description%></p>
+            </div>
+            <img src="/img/header-img.png" id="image-header">
+        </div>
+
+        <div class="recipe-grid-container">
+            <div id="ingredients" class="recipe-grid-items">
+                <h2>Ingredients</h2>
+                <hr>
+                    <% for (ingredient of recipeInfo[0].ingredients) { %>
+                        <div class="flex-container">
+                            <p>
+                                <%=ingredient.measurement%>
+                                <%=ingredient.units%>
+                                <%=ingredient.ingredient%>
+                            </p>
+                            <br>
+                        </div>
+                    <% } %>
+            </div>
+
+            <div id="instructions" class="recipe-grid-items">
+                <h2>Instructions</h2>
+                <hr>
+                <% for (let i=0; i < recipeInfo[0].instructions.length; i++) { %>
+                    <div class="flex-container">
+                        <div id="steps"><%=i+1%>.</div>
+                        <p><%=recipeInfo[0].instructions[i]%><p>
+                        <br>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>
