@@ -46,10 +46,19 @@ app.post('/userRecipes/new', async function(req, res) {
    res.render("newUserRecipe", {"message": "Recipe added!"});
 });
 
+// Retrieve all data for selected recipe to edit
 app.get('/userRecipes/edit', async function(req, res) {
-
+   let recipeId = req.query.recipeId; //receive recipeID when clicking on edit button for that recipe
+   let sql = `SELECT *
+      FROM user_recipes
+      WHERE recipeId = ${recipeId}`;
+   const [rows] = await pool.query(sql);
+   res.render("editUserRecipes", {"recipeInfo":rows});
 });
 
+app.post('/userRecipes/edit', async function(req, res) {
+
+});
 
 app.get("/userRecipes/view", async function(req, res) {
    let recipeId = req.query.recipeId; //receive recipe name when clicking on the recipe

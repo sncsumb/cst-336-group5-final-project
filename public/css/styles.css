@@ -94,8 +94,17 @@ nav a {
     margin-bottom: 60px;
 }
 
-#image-header {
+.image-header {
     width: 400px;
+    object-fit: contain;
+    object-position: center;
+    overflow: hidden;
+    height: 400px;
+}
+
+.image-header img {
+    width: 1000px;
+    /* height: auto; */
 }
 
 .browse-btn {
