@@ -9,7 +9,7 @@
 }
 
 .auth-section {
-    width: 450px; /* Increased slightly to accommodate horizontal layout */
+    width: 450px; 
     margin-bottom: 60px;
 }
 
@@ -47,7 +47,6 @@
     width: 100%; 
 }
 
-/* Specific button adjustment for the new layout */
 .auth-btn-container {
     display: flex;
     justify-content: flex-end;
@@ -57,7 +56,7 @@
     background-color: #322D2D;
     color: white;
     border: none;
-    width: 63%; /* Matches the proportional width of the inputs */
+    width: 63%; 
     padding: 12px;
     border-radius: 8px;
     font-size: 18px;
