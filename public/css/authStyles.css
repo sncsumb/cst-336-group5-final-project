@@ -1,0 +1,71 @@
+/* authStyles.css */
+
+.auth-form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 0;
+    width: 100%;
+}
+
+.auth-section {
+    width: 450px; /* Increased slightly to accommodate horizontal layout */
+    margin-bottom: 60px;
+}
+
+.auth-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: "Jost", sans-serif;
+}
+
+/* --- Horizontal Form Layout --- */
+.form-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 20px; 
+}
+
+.auth-section label {
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    flex: 1; 
+    text-align: left;
+}
+
+.auth-section input {
+    flex: 2; 
+    padding: 10px;
+    border: 1px solid #D0D0D0;
+    border-radius: 8px;
+    background-color: #FDFDFD;
+    font-family: "Inter", sans-serif;
+    width: 100%; 
+}
+
+/* Specific button adjustment for the new layout */
+.auth-btn-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.auth-btn {
+    background-color: #322D2D;
+    color: white;
+    border: none;
+    width: 63%; /* Matches the proportional width of the inputs */
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: "Jost", sans-serif;
+}
+
+.alert { padding: 10px; border-radius: 5px; margin-bottom: 20px; width: 450px; text-align: center; font-family: "Inter", sans-serif; }
+.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }

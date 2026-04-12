@@ -1,0 +1,75 @@
+<%- include('partials/header.ejs') %>
+<link rel="stylesheet" href="/css/authStyles.css"/>
+
+<body>
+    <main>
+        <%- include('partials/nav.ejs') %>
+
+        <div class="header-container">
+            <div id="header-text-container">
+                <h1>Log In</h1>
+                <p>Log in or Sign Up Today!</p>
+            </div>
+            <img src="/img/header-img.png" id="image-header">
+        </div>
+
+        <div class="auth-form-container">
+            <% if (typeof error !== 'undefined' && error) { %> 
+                <div class="alert error"><%= error %></div> 
+            <% } %>
+            <% if (typeof message !== 'undefined' && message) { %> 
+                <div class="alert success"><%= message %></div> 
+            <% } %>
+
+            <div class="auth-section">
+                <h2>Log In</h2>
+                <form action="/login" method="POST">
+                    <div class="form-group">
+                        <label>username</label>
+                        <input type="text" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>password</label>
+                        <input type="password" name="password" required>
+                    </div>
+                    <div class="auth-btn-container">
+                        <button type="submit" class="auth-btn">Log In</button>
+                    </div>
+                </form>
+            </div>
+
+            <hr style="width: 450px; border: 0.5px solid #ccc; margin-bottom: 50px;">
+
+            <div class="auth-section">
+                <h2>Register</h2>
+
+                <div id="js-register-error" class="alert error" style="display:none;"></div>
+
+                <form action="/register" method="POST" id="regForm">
+                    <div class="form-group">
+                        <label>username</label>
+                        <input type="text" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>email</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>retype password</label>
+                        <input type="password" id="retypePassword" name="retypePassword" required>
+                    </div>
+                    <div class="auth-btn-container">
+                        <button type="submit" class="auth-btn">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/scripts.js"></script>
+</body>
+</html>
