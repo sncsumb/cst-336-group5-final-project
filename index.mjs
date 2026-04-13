@@ -57,7 +57,25 @@ app.get('/userRecipes/edit', async function(req, res) {
 });
 
 app.post('/userRecipes/edit', async function(req, res) {
-
+ let sql = `UPDATE user_recipes
+   SET recipeName = ?,
+   description = ?,
+   ingredients = ?,
+   instructions = ?,
+   image = ?
+   WHERE recipeId = ?`;
+   let params = [
+      req.body.recipeName,
+      req.body.description, 
+      JSON.stringify(req.body.ingredients),
+      JSON.stringify(req.body.instructions), 
+      req.body.image,
+      req.body.recipeId
+   ];
+   const [rows] = await pool.query(sql, params);
+   console.log(rows);
+   console.log(req.body.ingredients);
+   res.redirect("/userRecipes");
 });
 
 app.get("/userRecipes/view", async function(req, res) {

@@ -7,7 +7,7 @@
         <!-- Details -->
         <div class="edit-cotainer">
             <h3>Detatils</h3>
-            <subtitles>Add your recipe details below</subtitles>
+            <subtitles>Add your recipe details below</subtitles><br>
 
             <input type="hidden" name="recipeId" value="<%=recipeInfo[0].recipeId%>">
             Recipe name:<br>
@@ -25,15 +25,15 @@
         <!-- Ingredients -->
         <div class="edit-cotainer">
             <h3>Ingredients</h3>
-            <subtitles>Add your ingredients below</subtitles>
+            <subtitles>Add your ingredients below</subtitles><br>
 
-        <% for (ingredient of recipeInfo[0].ingredients) { %>
+        <% for (let i = 0; i < recipeInfo[0].ingredients.length; i++) { %>
             Quantity:<br>
-            <input type="text" name="description" value="<%=ingredient.measurement%>"><br>
-            Measurement:<br>
-            <input type="text" name="description" value="<%=ingredient.units%>"><br>
+            <input type="text" name="ingredients[<%= i %>][measurement]" value="<%=recipeInfo[0].ingredients[i].measurement%>"><br>
+            Unit Measurement:<br>
+            <input type="text" name="ingredients[<%= i %>][units]" value="<%=recipeInfo[0].ingredients[i].units%>"><br>
             Ingredient name:<br>
-            <input type="text" name="description" value="<%=ingredient.ingredient%>"><br>
+            <input type="text" name="ingredients[<%= i %>][ingredient]" value="<%=recipeInfo[0].ingredients[i].ingredient%>"><br>
         <% } %>    
             <button id="needsjs">Add more ingredients</button>
         </div>
@@ -41,7 +41,7 @@
         <!-- Instructions -->
         <div class="edit-cotainer">
             <h3>Instructions</h3>
-            <subtitles>Add your recipe details below</subtitles>
+            <subtitles>Add your recipe details below</subtitles><br>
 
             <% for (let i=0; i < recipeInfo[0].instructions.length; i++) { %>
                 <div class="flex-container">
