@@ -126,3 +126,64 @@ nav a {
     box-shadow: 0px 5px 10px #D0D0D0;
     height: 200px;
 }
+
+/* --- Dropdown Container --- */
+.user-dropdown {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px;
+}
+
+.profile-icon {
+    width: 32px;
+    height: 32px;
+    background-color: #D9D9D9; /* Light grey circle from your image */
+    border-radius: 50%;
+}
+
+.username-text {
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+}
+
+/* --- Dropdown Menu --- */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #D9D9D9; 
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+    z-index: 1000;
+    padding: 10px 0;
+}
+
+.dropdown-content a {
+    color: #322D2D;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-family: "Inter", sans-serif;
+    text-align: left;
+    font-size: 15px;
+}
+
+.dropdown-content a:hover {
+    background-color: #cccccc;
+}
+
+.user-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.logout-link {
+    border-top: 1px solid #c0c0c0;
+    margin-top: 5px;
+}
