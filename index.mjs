@@ -39,10 +39,11 @@ app.get('/userRecipes', async function(req, res) {
    res.render('userRecipes', {"userRecipes":rows});
 });
 
+// New Recipe Page
 app.get('/userRecipes/new', async(req, res) => {
    res.render("newUserRecipe");
 });
-
+// Add new recipe
 app.post('/userRecipes/new', async function(req, res) {
    let recipeName = req.body.recipeName;
    let description = req.body.description;
@@ -82,7 +83,7 @@ app.post('/userRecipes/new', async function(req, res) {
    res.render("newUserRecipe", {"message": "Recipe added!"});
 });
 
-// Retrieve all data for selected recipe to edit
+// Edit user recipe page
 app.get('/userRecipes/edit', async function(req, res) {
    let recipeId = req.query.recipeId; //receive recipeID when clicking on edit button for that recipe
    let sql = `SELECT *
