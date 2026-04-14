@@ -1,6 +1,7 @@
 // GLOBAL IMPORTS AND VARIABLES
 import express from 'express';
 import mysql from 'mysql2/promise';
+import fetch from 'node-fetch';
 
 const app = express();
 
@@ -25,7 +26,7 @@ app.get('/', (req, res) => {
    res.render('index');
 });
 
-app.get('/about', (req, res) => {
+app.get('/about', async function(req, res) {
    res.render('about');
 });
 
@@ -38,11 +39,46 @@ app.get('/userRecipes', async function(req, res) {
    res.render('userRecipes', {"userRecipes":rows});
 });
 
-app.get('/userRecipes/new', (req, res) => {
+app.get('/userRecipes/new', async(req, res) => {
    res.render("newUserRecipe");
 });
 
 app.post('/userRecipes/new', async function(req, res) {
+   let recipeName = req.body.recipeName;
+   let description = req.body.description;
+   let area = req.body.area;
+   let category = req.body.category;
+   let type = req.body.type;
+   let image = req.body.image;
+
+   let quantity = req.body.quantity;
+   let measurement = req.body.measurements;
+   let ingredientName = req.body.ingredientName;
+
+   let ingredients = JSON.stringify ([
+      {
+         measurement: quantity,
+         units: measurement,
+         ingredient: ingredientName
+      }
+   ]);
+
+   let instructions = JSON.stringify([req.body.instructions]);
+
+   let sql = `INSERT INTO user_recipes
+      (recipeName, description, 
+         ingredients,
+         instructions,
+         image,
+         area, category, type)
+      VALUE(?,?,?,?,?,?,?,?)`;
+   let params = [
+      recipeName, description,
+      ingredients,
+      instructions,
+      image, area, category, type
+   ];
+   const [rows] = await pool.query(sql, params);
    res.render("newUserRecipe", {"message": "Recipe added!"});
 });
 
@@ -56,6 +92,7 @@ app.get('/userRecipes/edit', async function(req, res) {
    res.render("editUserRecipes", {"recipeInfo":rows});
 });
 
+// Update user recipes
 app.post('/userRecipes/edit', async function(req, res) {
  let sql = `UPDATE user_recipes
    SET recipeName = ?,
@@ -78,6 +115,7 @@ app.post('/userRecipes/edit', async function(req, res) {
    res.redirect("/userRecipes");
 });
 
+// View user recipes
 app.get("/userRecipes/view", async function(req, res) {
    let recipeId = req.query.recipeId; //receive recipe name when clicking on the recipe
    console.log(recipeId);
@@ -88,6 +126,18 @@ app.get("/userRecipes/view", async function(req, res) {
    console.log(rows);
    console.log(rows[0].ingredients[0]);
    res.render("viewUserRecipe", {"recipeInfo":rows});
+});
+
+// Delete user recipes
+app.get("/userRecipes/delete", async function (req, res) {
+   let recipeId = req.query.recipeId;
+   
+   let sql = `DELETE
+      FROM user_recipes
+      WHERE recipeID=?`;
+
+      const [rows] = await pool.query(sql, [recipeId]);
+      res.redirect("/userRecipes");
 });
 
 app.get("/dbTest", async(req, res) => {
