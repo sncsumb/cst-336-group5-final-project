@@ -1,0 +1,58 @@
+<body>
+    <h1>Editing User Recipe</h1>
+    <form method="POST" action="/userRecipes/edit">
+        <h2>Recipe Details</h2>
+        <p>Please edit the ingredients and instructions below</p>
+
+        <!-- Details -->
+        <div class="edit-cotainer">
+            <h3>Detatils</h3>
+            <subtitles>Add your recipe details below</subtitles><br>
+
+            <input type="hidden" name="recipeId" value="<%=recipeInfo[0].recipeId%>">
+            Recipe name:<br>
+            <input type="text" name="recipeName" value="<%=recipeInfo[0].recipeName%>"><br>
+            <!-- Cusine Region:<br> -->
+            <!-- <input type="text" name="cusineArea" value="<%=recipeInfo[0].area%>"><br> -->
+            <!-- Category: -->
+            <!-- <input type="text" name="category" value="<%=recipeInfo[0].category%>"><br> -->
+            Description:<br>
+            <input type="text" name="description" value="<%=recipeInfo[0].description%>"><br>
+            Upload Image:<br>
+            <input type="text" name="image" value="<%=recipeInfo[0].image%>"><br>
+        </div>
+
+        <!-- Ingredients -->
+        <div class="edit-cotainer">
+            <h3>Ingredients</h3>
+            <subtitles>Add your ingredients below</subtitles><br>
+
+        <% for (let i = 0; i < recipeInfo[0].ingredients.length; i++) { %>
+            Quantity:<br>
+            <input type="text" name="ingredients[<%= i %>][measurement]" value="<%=recipeInfo[0].ingredients[i].measurement%>"><br>
+            Unit Measurement:<br>
+            <input type="text" name="ingredients[<%= i %>][units]" value="<%=recipeInfo[0].ingredients[i].units%>"><br>
+            Ingredient name:<br>
+            <input type="text" name="ingredients[<%= i %>][ingredient]" value="<%=recipeInfo[0].ingredients[i].ingredient%>"><br>
+        <% } %>    
+            <button name="add-new-ingredient" id="add-new-ingredient">Add more ingredients</button>
+        </div>
+
+        <!-- Instructions -->
+        <div class="edit-cotainer">
+            <h3>Instructions</h3>
+            <subtitles>Add your recipe details below</subtitles><br>
+
+            <% for (let i=0; i < recipeInfo[0].instructions.length; i++) { %>
+                <div class="flex-container">
+                    <div id="steps"><%=i+1%>.</div>
+                    <input type="text" name="instructions" value="<%=recipeInfo[0].instructions[i]%>"><br>
+                </div>
+            <% } %>
+
+            <button name="add-new-instruction" id="add-new-instruction">Add more instructions</button>
+        </div>
+
+        <button>Update Recipe</button>
+    </form>
+</body>

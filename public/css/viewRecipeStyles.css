@@ -36,3 +36,17 @@
     font-style: normal;
     font-size: 32px;
 }
+
+#img-container {
+    width: 400px;
+    height: 400px;
+    background-color: #70C057;
+}
+
+#image-header {
+    width: 100%;
+}
+
+img {
+    width: 1000px;
+}

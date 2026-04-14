@@ -10,7 +10,9 @@
                 <h1><%=recipeInfo[0].recipeName%></h1>
                 <p><%=recipeInfo[0].description%></p>
             </div>
-            <img src="/img/header-img.png" id="image-header">
+            <div class="img-container">
+                <img src="<%= recipeInfo[0].image %>" class="image-header">
+            </div>
         </div>
 
         <div class="recipe-grid-container">

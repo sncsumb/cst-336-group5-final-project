@@ -11,6 +11,7 @@
             <p>Below are your created recipes! Organize all your recipes here.</p>
         </div>
         <img src="/img/header-img.png" id="image-header">
+
     </div>
 
     <form action="/userRecipes/new">
@@ -26,6 +27,7 @@
                     <img src="<%= userRecipes[i].image%>" id="recipe-img"><br>
                     <div id="recipe-updates">
                         <a href="/userRecipes/edit?recipeId=<%=userRecipes[i].recipeId%>">EDIT</a>
+                        |
                         <a href="/userRecipes/delete?recipeId=<%=userRecipes[i].recipeId%>">DELETE</a>
                     </div>
                 </div>
