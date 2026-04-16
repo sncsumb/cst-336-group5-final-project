@@ -220,19 +220,19 @@ app.get('/recipes', async (req, res) => {
 
         if (search) {
             // search by name
-            const response = await fetch('https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(search)}');
+            const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(search)}`);
             const data = await response.json();
             meals = data.meals || [];
         } else if (category) {
             // category filter
-            const response = await fetch('https://www.themealdb.com/api/json/v1/1/filter.php?c=${encodeURIComponent(category)}');
+            const response = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${encodeURIComponent(category)}`);
             const data = await response.json();
             meals = data.meals || [];
         } else {
             // default view
             const categories = ['Chicken', 'Beef', 'Seafood', 'Vegetarian', 'Dessert'];
             const fetches = categories.map(cat =>
-                fetch('https://www.themealdb.com/api/json/v1/1/filter.php?c=${cat}')
+                fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${cat}`)
                     .then(r => r.json())
                     .then(d => (d.meals || []).slice(0, 4))
             );
@@ -245,10 +245,74 @@ app.get('/recipes', async (req, res) => {
         const catData = await catResponse.json();
         const categories = catData.meals || [];
 
-        res.render('recipes-list', { meals, categories, search, category });
+        res.render('recipe-list', { meals, categories, search, category });
     } catch (err) {
         console.error('Recipe list error:', err);
         res.render('recipe-list', { meals: [], categories: [], search, category, error: 'Failed to load recipes.' });
+    }
+});
+
+// individual recipe page
+app.get('/recipes/:id', async (req, res) => {
+    const mealId = req.params.id;
+
+    try {
+        // recipe details from mealdb
+        const mealResponse = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`);
+        const mealData = await mealResponse.json();
+        const meal = mealData.meals ? mealData.meals[0] : null;
+
+        if (!meal) {
+            return res.status(404).render('recipe', { meal: null, nutrition: null, error: 'Recipe not found.' });
+        }
+
+        // ingredients from mealdb
+        const ingredients = [];
+        for (let i = 1; i <= 20; i++) {
+            const ingredient = meal[`strIngredient${i}`];
+            const measure = meal[`strMeasure${i}`];
+            if (ingredient && ingredient.trim()) {
+                ingredients.push({ ingredient: ingredient.trim(), measure: (measure || '').trim() });
+            }
+        }
+
+        // nutrition from usda api
+        let nutritin = null;
+        const USDA_API_KEY = 'nEIWLCN10fTUL01qvnyHHHFPe3XEESEC4jdNIncU';
+
+        if (ingredients.length > 0) {
+            try {
+                const nutritionResponse = await fetch(`https://api.nal.usda.gov/fdc/v1/foods/search?query=${encodeURIComponent(ingredients[0].ingredient)}&pageSize=1&api_key=${USDA_API_KEY}`);
+                const nutritionData = await nutritionResponse.json();
+
+                if (nutritionData.foods && nutritionData.foods.length > 0) {
+                    const food = nutritionData.foods[0];
+                    const nutrients = food.foodNutrients || [];
+
+                    const getNutrient = (name) => {
+                        const n = nutrients.find(n => n.nutrientName && n.nutrientName.toLowerCase().includes(name.toLowerCase()));
+                        return n ? `${Math.round(n.value)} ${n.unitName}` : 'N/A';
+                    };
+
+                    nutrition = {
+                        foodName: food.description,
+                        calories: getNutrient('Energy'),
+                        protein: getNutrient('Protein'),
+                        fat: getNutrient('Total lipid'),
+                        carbs: getNutrient('Carbohydrate'),
+                        fiber: getNutrient('Fiber'),
+                        sodium: getNutrient('Sodium')
+                    };
+                }
+            } catch (nutritionErr) {
+                console.error('Nutrition fetch error:', nutritionErr);
+            }
+        }
+
+        res.render('recipe', { meal, ingredients, nutrition, error: null });
+    } catch (err) {
+        console.error('Recipe page error:', err);
+        res.render('recipe', { meal: null, ingredients: [], nutrition: null, error: 'Failed to load recipe.' });
     }
 });
 
