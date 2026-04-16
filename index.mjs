@@ -210,6 +210,48 @@ app.get("/userRecipes/delete", async function (req, res) {
       res.redirect("/userRecipes");
 });
 
+// recipe list page
+app.get('/recipes', async (req, res) => {
+    const search = req.query.search || '';
+    const category = req.query.category || '';
+
+    try {
+        let meals = [];
+
+        if (search) {
+            // search by name
+            const response = await fetch('https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(search)}');
+            const data = await response.json();
+            meals = data.meals || [];
+        } else if (category) {
+            // category filter
+            const response = await fetch('https://www.themealdb.com/api/json/v1/1/filter.php?c=${encodeURIComponent(category)}');
+            const data = await response.json();
+            meals = data.meals || [];
+        } else {
+            // default view
+            const categories = ['Chicken', 'Beef', 'Seafood', 'Vegetarian', 'Dessert'];
+            const fetches = categories.map(cat =>
+                fetch('https://www.themealdb.com/api/json/v1/1/filter.php?c=${cat}')
+                    .then(r => r.json())
+                    .then(d => (d.meals || []).slice(0, 4))
+            );
+            const results = await Promise.all(fetches);
+            meals = results.flat();
+        }
+
+        // category filter dropdown
+        const catResponse = await fetch('https://www.themealdb.com/api/json/v1/1/list.php?c=list');
+        const catData = await catResponse.json();
+        const categories = catData.meals || [];
+
+        res.render('recipes-list', { meals, categories, search, category });
+    } catch (err) {
+        console.error('Recipe list error:', err);
+        res.render('recipe-list', { meals: [], categories: [], search, category, error: 'Failed to load recipes.' });
+    }
+});
+
 app.get("/dbTest", async(req, res) => {
    try {
         const [rows] = await pool.query("SELECT CURDATE()");
