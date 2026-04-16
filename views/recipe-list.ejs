@@ -1,3 +1,68 @@
-#recipe-img {
-    width: 200px;
-}
+<%- include('partials/header') %>
+<body>
+<%- include('partials/nav') %>
+<main class="recipe-list-main">
+
+    <div class="recipe-list-hero">
+        <h1>Discover New Recipes</h1>
+        <p>Explore a wide variety of delicious recipes!</p>
+    </div>
+
+    <div class="recipe-controls">
+        <form id="searchForm" action="/recipes" method="GET" class="recipe-search-form">
+            <div class="controls-row">
+                <select name="category" id="categoryFilter" class="category-select">
+                    <option value="">All Categories</option>
+                    <% categories.forEach(cat => { %>
+                        <option value="<%= cat.strCategory %>" <%= category === cat.strCategory ? 'selected' : '' %>>
+                            <%= cat.strCategory %>
+                        </option>
+                    <% }); %>
+                </select>
+
+                <div class="search-input-wrapper">
+                    <input type="text" name="search" id="searchInput" placeholder="Search recipes..." value="<%= search %>" class="search-input"/>
+                    <button type="submit" class="search-btn">Search</button>    
+                </div>
+
+                <% if (search || category) { %>
+                    <a href="/recipes" class="clear-btn">Clear</a>
+                <% } %>
+            </div>
+        </form>
+    </div>
+
+    <div class="results-info">
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p class="error-msg"><%= error %></p>
+        <% } else if (meals.length === 0) { %>
+            <p class="no-results">No recipes found.</p>
+        <% } else { %>
+            <p class="results-count"><%= meals.length %> recipe<%= meals.length !== 1 ? 's' : '' %> found</p>
+        <% } %>
+    </div>
+
+    <div class="recipe-grid" id="recipeGrid">
+        <% meals.forEach(meal => { %>
+            <a href="/recipes/<%= meal.idMeal %>" class="recipe-card">
+                <div class="recipe-card-img-wrapper">
+                    <img src="<%= meal.strMealThumb %>" alt="<%= meal.strMeal %>" class="recipe-card-img" loading="lazy"/>
+                </div>
+                <div class="recipe-card-body">
+                    <h3 class="recipe-card-title"><%= meal.strMeal %></h3>
+                    <% if (meal.strCategory) { %>
+                        <span class="recipe-card-tag"><%= meal.strCategory %></span>
+                    <% } %>
+                    <% if (meal.strArea) { %>
+                        <span class="recipe-card-tag"><%= meal.strArea %></span>
+                    <% } %>
+                </div>
+            </a>
+        <% }); %>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+<link rel="stylesheet" href="/css/recipesStyles.css">
+<script src="/js/recipes.js"></script>
+</body>
