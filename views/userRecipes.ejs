@@ -14,9 +14,14 @@
 
     </div>
 
-    <form action="/userRecipes/new">
-        <button>Add New Recipe</button>
-    </form>
+    <div class="user-container">
+        <form action="/userRecipes/new">
+            <button id="recipe-button">Add New Recipe +</button>
+            Search <input type="text" id="filterRecipes">
+            <span id="filterError"></span>
+        </form>
+    </div>
+
 
     <!-- List User Recipes -->
     <div id="recipe-container">

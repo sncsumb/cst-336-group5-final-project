@@ -43,10 +43,10 @@ function displayMeasurements() {
         measurementUnits.innerHTML += `<option>${measurementsArray[i]}</option>`;
     }
 }
-
 displayArea();
 displayCategory();
 displayMeasurements();
+
 // For registration validation
 const regForm = document.getElementById('regForm');
 if (regForm) {

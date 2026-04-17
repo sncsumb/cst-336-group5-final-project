@@ -67,6 +67,7 @@ app.post('/register', async (req, res) => {
 
 app.post('/login', async (req, res) => {
     const { username, password } = req.body;
+    console.log({ username, password });
     const sql = `SELECT * FROM users WHERE userName = ?`;
     
     try {
@@ -75,7 +76,8 @@ app.post('/login', async (req, res) => {
             const match = await bcrypt.compare(password, rows[0].password);
             if (match) {
                 req.session.authenticated = true;
-                req.session.user = rows[0];
+                //req.session.user = rows[0]; rows[0] saves all information, including password
+                req.session.userId = rows[0].userId;
                 return res.redirect('/userRecipes');
             }
         }
@@ -90,6 +92,7 @@ app.get('/logout', (req, res) => {
     res.redirect('/');
 });
 
+// ABOUT PAGE
 app.get('/about', (req, res) => {
    res.render('about');
 });
@@ -97,14 +100,19 @@ app.get('/about', (req, res) => {
 // Display the list of user made recipes
 app.get('/userRecipes', async function(req, res) {
    // Redirect to sign-in if no user is in session
-   if (!req.session.user) {
+
+   if (!req.session.userId) {
        return res.redirect('/sign-in');
    }
    
+   let userId = req.session.userId; //obtain userId to display user specific recipes
+
    let sql = `SELECT *
-   FROM user_recipes
-   ORDER BY dateCreated`;
-   const [rows] = await pool.query(sql);
+      FROM user_recipes
+      WHERE userId = ?
+      ORDER BY dateCreated`;
+   const [rows] = await pool.query(sql, [userId]);
+   console.log(rows);
    res.render('userRecipes', {"userRecipes":rows});
 });
 
@@ -112,6 +120,7 @@ app.get('/userRecipes', async function(req, res) {
 app.get('/userRecipes/new', async(req, res) => {
    res.render("newUserRecipe");
 });
+
 // Add new recipe
 app.post('/userRecipes/new', async function(req, res) {
    let recipeName = req.body.recipeName;
@@ -154,7 +163,7 @@ app.post('/userRecipes/new', async function(req, res) {
 
 // Edit user recipe page
 app.get('/userRecipes/edit', async function(req, res) {
-   let recipeId = req.query.recipeId; //receive recipeID when clicking on edit button for that recipe
+   let recipeId = req.query.recipeId; //receive recipeId when clicking on edit button for that recipe
    let sql = `SELECT *
       FROM user_recipes
       WHERE recipeId = ${recipeId}`;
