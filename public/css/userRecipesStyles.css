@@ -1,0 +1,54 @@
+/* TEXT */
+h2 {
+    font-size: 40px;
+}
+h3 {
+    font-family: "Yantramanav", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 30px;
+}
+
+#main-container {
+    background-color: #D9D9D9;
+    width: 100%;
+}
+
+#main-items {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap:10px;
+}
+
+.details-container {
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    width: 1200px;
+}
+
+.details-items {
+    margin: 10px;
+    font-family: "Roboto Flex", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+input {
+    width: 1100px;
+    margin: auto;
+}
+
+select {
+    width: 1000px;
+    margin: auto;
+}
+
+/* radio {
+    display: flex;
+    flex-direction: row;
+} */

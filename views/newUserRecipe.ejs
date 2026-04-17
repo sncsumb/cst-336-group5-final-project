@@ -1,3 +1,8 @@
+<%- include('partials/header.ejs') %>
+<link href="https://fonts.googleapis.com/css2?family=Yantramanav:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/userRecipesStyles.css"/>
+
 <body>
     <main>
         <%- include('partials/nav.ejs') %>
@@ -9,63 +14,74 @@
             <img src="/img/header-img.png" id="image-header">
         </div>
 
-        <h2>Recipe Details</h2>
-        <subtitles>Add your recipe details below</subtitles><br>
+        <div id="main-container">
+            <h2>Recipe Details</h2>
+            <subtitles>Add your recipe details below</subtitles><br>
 
-        <form method="POST" action="/userRecipes/new">
-            <!-- Recipe Details -->
-            <div id="recipe-details-container">
-                <h3>Details</h3>
-                <div id="subscript">
-                    Add your recipe details below
-                </div>
-                Recipe name:<br>
-                <input type="text" name="recipeName" id="recipeName"><br>
-                Brief Description:<br>
-                <input type="text" name="description"><br>
-                Cuisine Region
-                <select name="area" id="area"></select><br>
-                Category:<br>
-                <select name="category" id="category"></select><br>
-                Course Type:<br>
-                <% const options = 
-                    ["breakfast","lunch","dinner","dessert","sides","starter","main entree","snacks"
-                ]; %>
-                <% options.forEach(function(type) { %>
-                    <div id="type">
-                        <input type="radio" id="<%= type %>" name="type" value="<%= type %>">
-                        <label for="<%= type %>"><%= type %></label>
+            <div id="main-items">
+                <form method="POST" action="/userRecipes/new">  
+                <!-- Recipe Details -->
+                <div class="details-container">
+                    <div class="details-items" id="details-text">
+                        <h3>Details</h3>
+                        <div id="subscript">Add your recipe details below</div>
+                        Recipe name:<br>
+                        <input type="text" name="recipeName" id="recipeName"><br>
+                        Brief Description:<br>
+                        <input type="text" name="description"><br>
+                        Cuisine Region
+                        <select name="area" id="area"></select><br>
+                        Category:<br>
+                        <select name="category" id="category"></select><br>
+                        Course Type:<br>
+                        <div id="radio">
+                            <% const options = 
+                                ["breakfast","lunch","dinner","dessert","sides","starter","main entree","snacks"
+                                ]; %>
+                            <% options.forEach(function(type) { %>
+                            <div id="type">
+                                <input type="radio" id="<%= type %>" name="type" value="<%= type %>">
+                                <label for="<%= type %>"><%= type %></label>
+                            </div>
+                        <%});%>
+                        </div>
+                    
+                        <input type="text" name="image"><br>
+                        <button name="image">Upload Image</button>
                     </div>
-                <%});%>
-                <input type="text" name="image"><br>
-                <button name="image">Upload Image</button>
+                </div>
+
+                <hr>
+                <!-- Ingredients -->
+                <div class="details-container">
+                    <h3>Ingredients</h3>
+                    <subtitle>Add your ingredients below</subtitle><br>
+
+                    Quantity:<br>
+                    <input type="text" name="quantity"><br>
+                    Measurements/Units:<br>
+                    <select name="measurements" id="measurements"></select><br>
+                    Ingredient name:<br>
+                    <input type="text" name="ingredientName"><br>
+                    <button name="add-new-ingredient">Add more ingredients</button>
+                </div>
+                <hr>
+                <!-- Instructions -->
+                <div class="details-container">
+                    <h3>Instructions</h3>
+                    <subtitle>Add your instructions below</subtitle>
+                    Steps:<br>
+                    <input type="text" name="instructions"><br>
+                    <button>Add more instructions</button>
+                </div>
+
+                <button>Add Recipe</button> 
+                </form>
             </div>
-            <!-- Ingredients -->
-            <div id="ingredients-container">
-                <h3>Ingredients</h3>
-                <subtitle>Add your ingredients below</subtitle><br>
+        </div>
 
-                Quantity:<br>
-                <input type="text" name="quantity"><br>
-                Measurements/Units:<br>
-                <select name="measurements" id="measurements"></select><br>
-                Ingredient name:<br>
-                <input type="text" name="ingredientName"><br>
-                <button name="add-new-ingredient">Add more ingredients</button>
-            </div>
-
-            <!-- Instructions -->
-             <div id="instructions">
-                <h3>Instructions</h3>
-                <subtitle>Add your instructions below</subtitle>
-                Steps:<br>
-                <input type="text" name="instructions"><br>
-                <button>Add more instructions</button>
-             </div>
-
-            <button>Add Recipe</button> 
-        </form>
+        
     </main>
 
-    <script src="/js/scripts.js"></script>
+    <script src="/js/userRecipesScripts.js"></script>
 </body>
