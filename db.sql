@@ -83,7 +83,7 @@ CREATE TABLE `user_reviews` (
     CONSTRAINT fk_name FOREIGN KEY (userId) 
     REFERENCES users(id)
     ON DELETE CASCADE
-)
+);
 
 -- Add Pasword and email columns to the users table.
 ALTER TABLE `users` 

@@ -17,7 +17,7 @@ app.use(express.urlencoded({extended:true}));
 app.use(session({
     secret: 'recipe-nest-secret',
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false //changed from false to true
 }));
 
 app.use((req, res, next) => {
@@ -78,6 +78,7 @@ app.post('/login', async (req, res) => {
                 req.session.authenticated = true;
                 //req.session.user = rows[0]; rows[0] saves all information, including password
                 req.session.userId = rows[0].userId;
+                req.session.user = rows[0].userName;
                 return res.redirect('/userRecipes');
             }
         }
@@ -106,14 +107,14 @@ app.get('/userRecipes', async function(req, res) {
    }
    
    let userId = req.session.userId; //obtain userId to display user specific recipes
+   let userName = req.session.user;
 
    let sql = `SELECT *
       FROM user_recipes
       WHERE userId = ?
       ORDER BY dateCreated`;
    const [rows] = await pool.query(sql, [userId]);
-   console.log(rows);
-   res.render('userRecipes', {"userRecipes":rows});
+   res.render('userRecipes', {"userRecipes":rows, "user":userName });
 });
 
 // New Recipe Page
@@ -123,6 +124,8 @@ app.get('/userRecipes/new', async(req, res) => {
 
 // Add new recipe
 app.post('/userRecipes/new', async function(req, res) {
+    let userId = req.session.userId; //obtain userId to display user specific recipes
+    console.log(userId);
    let recipeName = req.body.recipeName;
    let description = req.body.description;
    let area = req.body.area;
@@ -145,14 +148,13 @@ app.post('/userRecipes/new', async function(req, res) {
    let instructions = JSON.stringify([req.body.instructions]);
 
    let sql = `INSERT INTO user_recipes
-      (recipeName, description, 
-         ingredients,
-         instructions,
-         image,
-         area, category, type)
-      VALUE(?,?,?,?,?,?,?,?)`;
+      (recipeName, userId, description, 
+        ingredients,
+        instructions,
+        image, area, category, type)
+      VALUE(?,?,?,?,?,?,?,?,?)`;
    let params = [
-      recipeName, description,
+      recipeName, userId, description,
       ingredients,
       instructions,
       image, area, category, type

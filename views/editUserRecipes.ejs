@@ -1,31 +1,74 @@
+<%- include('partials/header.ejs') %>
+<link href="https://fonts.googleapis.com/css2?family=Yantramanav:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/userRecipesStyles.css"/>
+
 <body>
-    <h1>Editing User Recipe</h1>
-    <form method="POST" action="/userRecipes/edit">
+    <main>
+        <%- include('partials/nav.ejs') %>
+        <div class="header-container">
+            <div id="header-text-container">
+                <h1>Editing Recipe</h1>
+                <p>Edit your recipe here!</p>
+            </div>
+            <img src="/img/header-img.png" id="image-header">
+        </div>
+        
+        <div class="user-container">
+            <form action="/userRecipes/new">
+                <button id="recipe-button">Save Recipe +</button>
+                <a href="/userRecipes">Cancel</a>
+            </form>
+        </div>
+
+    <div id="main-container">
         <h2>Recipe Details</h2>
-        <p>Please edit the ingredients and instructions below</p>
+        <div class="sub-header">Please edit the ingredients and instructions below</div>
+        
+        <form method="POST" action="/userRecipes/edit">
 
-        <!-- Details -->
-        <div class="edit-cotainer">
+        <!-- Recipe Details -->
+        <div class="details-container">
             <h3>Detatils</h3>
-            <subtitles>Add your recipe details below</subtitles><br>
+            <div class="subscript">Add your recipe details below</div>
 
-            <input type="hidden" name="recipeId" value="<%=recipeInfo[0].recipeId%>">
-            Recipe name:<br>
-            <input type="text" name="recipeName" value="<%=recipeInfo[0].recipeName%>"><br>
-            <!-- Cusine Region:<br> -->
-            <!-- <input type="text" name="cusineArea" value="<%=recipeInfo[0].area%>"><br> -->
-            <!-- Category: -->
-            <!-- <input type="text" name="category" value="<%=recipeInfo[0].category%>"><br> -->
-            Description:<br>
-            <input type="text" name="description" value="<%=recipeInfo[0].description%>"><br>
-            Upload Image:<br>
+            <div class="details-text" class="information-container">
+                <input type="hidden" name="recipeId" value="<%=recipeInfo[0].recipeId%>">
+                
+                Recipe name:<br>
+                <input type="text" name="recipeName" value="<%=recipeInfo[0].recipeName%>"><br>
+                
+                Brief Description:<br>
+                <input type="text" name="description"><br>
+            
+                <div id="dropdown-container">
+                    <div id="dropdown-item">
+                        Cuisine Region:<br>
+                        <select name="area" id="area"></select>
+                    </div>
+                    <div id="dropdown-item">
+                        Category:<br>
+                        <select name="category" id="category"></select>
+                    </div>
+                </div>
+                Course Type:<br>
+                <div id="radio-container">
+                    <% const options = 
+                        ["breakfast","lunch","dinner","dessert","sides","starter","main entree","snacks"
+                        ]; %>
+                        <% options.forEach(function(type) { %>
+                            <input type="radio" id="<%= type %>" name="type" value="<%= type %>" class="radio">
+                            <label for="<%= type %>"><%= type %></label>
+                        <%});%>
+                </div>
+            Image:<br>
             <input type="text" name="image" value="<%=recipeInfo[0].image%>"><br>
         </div>
 
         <!-- Ingredients -->
-        <div class="edit-cotainer">
+        <div class="details-cotainer">
             <h3>Ingredients</h3>
-            <subtitles>Add your ingredients below</subtitles><br>
+            <div class="subscript">Edit your ingredients below</div>
 
         <% for (let i = 0; i < recipeInfo[0].ingredients.length; i++) { %>
             Quantity:<br>
@@ -35,7 +78,10 @@
             Ingredient name:<br>
             <input type="text" name="ingredients[<%= i %>][ingredient]" value="<%=recipeInfo[0].ingredients[i].ingredient%>"><br>
         <% } %>    
-            <button name="add-new-ingredient" id="git">Add more ingredients</button>
+        <!-- Add New Ingredients -->
+        <div id="addIngredient"></div>
+        <button type="button" id="addIngredientBtn">Add more ingredients</button>
+
         </div>
 
         <!-- Instructions -->
@@ -50,9 +96,14 @@
                 </div>
             <% } %>
 
-            <button>Add more instructions</button>
+            <div id="addInstructions"></div>
+            <button type="button" id="addInstructionsBtn">Add more instructions</button>
         </div>
 
         <button>Update Recipe</button>
     </form>
+    </div>
+    </main>
+    <script src="/js/userRecipesScripts.js"></script>
+
 </body>
