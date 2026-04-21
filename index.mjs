@@ -225,41 +225,51 @@ app.get("/userRecipes/delete", async function (req, res) {
 app.get('/recipes', async (req, res) => {
     const search = req.query.search || '';
     const category = req.query.category || '';
+    const page = parseInt(req.query.page) || 1;
+    const limit = 12;
+    let meals = [];
+    let totalMeals = 0;
 
     try {
-        let meals = [];
-
         if (search) {
             // search by name
             const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(search)}`);
             const data = await response.json();
             meals = data.meals || [];
+            totalMeals = meals.length;
         } else if (category) {
             // category filter
             const response = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${encodeURIComponent(category)}`);
             const data = await response.json();
             meals = data.meals || [];
+            totalMeals = meals.length;
         } else {
             // default view
             const categories = ['Chicken', 'Beef', 'Seafood', 'Vegetarian', 'Dessert'];
             const fetches = categories.map(cat =>
                 fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${cat}`)
                     .then(r => r.json())
-                    .then(d => (d.meals || []).slice(0, 4))
+                    .then(d => (d.meals || []).slice(0, 8))
             );
             const results = await Promise.all(fetches);
             meals = results.flat();
+            totalMeals = meals.length;
         }
+        
+        // pagination
+        const totalPages = Math.ceil(totalMeals / limit);
+        const start = (page - 1) * limit;
+        const paginatedMeals = meals.slice(start, start + limit);
 
         // category filter dropdown
         const catResponse = await fetch('https://www.themealdb.com/api/json/v1/1/list.php?c=list');
         const catData = await catResponse.json();
         const categories = catData.meals || [];
 
-        res.render('recipe-list', { meals, categories, search, category });
+        res.render('recipe-list', { meals: paginatedMeals, categories, search, category, currentPage: page, totalPages, totalMeals, limit });
     } catch (err) {
         console.error('Recipe list error:', err);
-        res.render('recipe-list', { meals: [], categories: [], search, category, error: 'Failed to load recipes.' });
+        res.render('recipe-list', { meals: [], categories: [], search, category, error: 'Failed to load recipes.', currentPage: 1, totalPages: 1, totalMeals: 0, limit });
     }
 });
 
@@ -288,7 +298,7 @@ app.get('/recipes/:id', async (req, res) => {
         }
 
         // nutrition from usda api
-        let nutritin = null;
+        let nutrition = null;
         const USDA_API_KEY = 'nEIWLCN10fTUL01qvnyHHHFPe3XEESEC4jdNIncU';
 
         if (ingredients.length > 0) {

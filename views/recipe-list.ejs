@@ -36,9 +36,9 @@
         <% if (typeof error !== 'undefined' && error) { %>
             <p class="error-msg"><%= error %></p>
         <% } else if (meals.length === 0) { %>
-            <p class="no-results">No recipes found.</p>
+            <p class="no-results">No recipes found. Try searching for something else! </p>
         <% } else { %>
-            <p class="results-count"><%= meals.length %> recipe<%= meals.length !== 1 ? 's' : '' %> found</p>
+            <p class="results-count">Showing <%= meals.length %> of <%= totalMeals %> recipes.</p>
         <% } %>
     </div>
 
@@ -54,12 +54,43 @@
                         <span class="recipe-card-tag"><%= meal.strCategory %></span>
                     <% } %>
                     <% if (meal.strArea) { %>
-                        <span class="recipe-card-tag"><%= meal.strArea %></span>
+                        <span class="recipe-card-tag area"><%= meal.strArea %></span>
                     <% } %>
                 </div>
             </a>
         <% }); %>
     </div>
+
+    <% if (totalPages > 1) { %>
+        <div class="pagination">
+            <% if (currentPage > 1) { %>
+                <a href="/recipes?<%= search ? 'search=' + encodeURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=1" class="pagination-btn">First</a>
+                <a href="/recipes?<%= search ? 'search=' + encodeURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=<%= currentPage - 1 %>" class="pagination-btn">Previous</a>
+            <% } %>
+
+            <div class="pagination-numbers">
+                <%
+                    let startPage = Math.max(1, currentPage - 2);
+                    let endPage = Math.min(totalPages, currentPage + 2);
+                    if (endPage - startPage < 4) {
+                        startPage = Math.max(1, endPage - 4);
+                    }
+                    for (let i = startPage; i <= endPage; i++) {
+                %>
+                    <% if (i === currentPage) { %>
+                        <span class="pagination-number active"><%= i %></span>
+                    <% } else { %>
+                        <a href="/recipes?<%= search ? 'search=' + encodURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=<%= i %>" class="pagination-number"><%= i %></a>
+                    <% } %>
+                <% } %>
+            </div>
+
+            <% if (currentPage < totalPages) { %>
+                <a href="/recipes?<%= search ? 'search=' + encodeURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=<%= currentPage + 1 %>" class="pagination-btn">Next</a>
+                <a href="/recipes?<%= search ? 'search=' + encodeURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=<%= totalPages %>" class="pagination-btn">Last</a>
+            <% } %>
+        </div>
+    <% } %>
 </main>
 
 <%- include('partials/footer') %>
