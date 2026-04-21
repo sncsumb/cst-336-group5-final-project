@@ -198,15 +198,29 @@ app.post('/userRecipes/edit', async function(req, res) {
 
 // View user recipes
 app.get("/userRecipes/view", async function(req, res) {
-   let recipeId = req.query.recipeId; //receive recipe name when clicking on the recipe
-   console.log(recipeId);
-   let sql = `SELECT *
-      FROM user_recipes
-      WHERE recipeId = ${recipeId}`;
-   const [rows] = await pool.query(sql);
-   console.log(rows);
-   console.log(rows[0].ingredients[0]);
-   res.render("viewUserRecipe", {"recipeInfo":rows});
+    let recipeId = req.query.recipeId; //receive recipe name when clicking on the recipe
+    console.log(recipeId);
+    let sql = `SELECT *
+        FROM user_recipes
+        WHERE recipeId = ${recipeId}`;
+    const [recipeRows] = await pool.query(sql);
+
+    // Fetch Reviews with Usernames
+    let reviewSql = `
+        SELECT r.*, u.userName 
+        FROM user_reviews r
+        JOIN users u ON r.userId = u.userId
+        WHERE r.recipeId = ?
+        ORDER BY r.dateCreated DESC`;
+    const [reviewRows] = await pool.query(reviewSql, [recipeId]);
+
+    console.log(recipeRows);
+    console.log(recipeRows[0].ingredients[0]);
+    res.render("viewUserRecipe", {
+        "recipeInfo": recipeRows, 
+        "reviews": reviewRows,
+        "recipeId": recipeId 
+    });
 });
 
 // Delete user recipes
@@ -219,6 +233,21 @@ app.get("/userRecipes/delete", async function (req, res) {
 
       const [rows] = await pool.query(sql, [recipeId]);
       res.redirect("/userRecipes");
+});
+
+// Post Review Route
+app.post("/userRecipes/review", async function(req, res) {
+    if (!req.session.userId) {
+        return res.redirect('/sign-in');
+    }
+
+    const { recipeId, rating, comment } = req.body;
+    const userId = req.session.userId;
+
+    let sql = `INSERT INTO user_reviews (userId, recipeId, rating, comment) VALUES (?, ?, ?, ?)`;
+    await pool.query(sql, [userId, recipeId, rating, comment]);
+
+    res.redirect(`/userRecipes/view?recipeId=${recipeId}`);
 });
 
 app.get("/dbTest", async(req, res) => {

@@ -89,3 +89,19 @@ CREATE TABLE `user_reviews` (
 ALTER TABLE `users` 
 ADD COLUMN `email` VARCHAR(100) NOT NULL,
 ADD COLUMN `password` VARCHAR(255) NOT NULL;
+
+-- First, remove the problematic table if it exists
+DROP TABLE IF EXISTS `user_reviews`;
+
+-- Re-create it with the correct reference to userId
+CREATE TABLE `user_reviews` (
+    `reviewId` mediumint(9) NOT NULL AUTO_INCREMENT,
+    `userId` mediumint(9) NOT NULL,
+    `recipeId` mediumint(9) NOT NULL,
+    `comment` varchar(500) COLLATE utf8_unicode_ci NOT NULL,
+    `rating` smallint(6) NOT NULL,
+    `dateCreated` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`reviewId`),
+    CONSTRAINT fk_review_user FOREIGN KEY (userId) REFERENCES users(userId) ON DELETE CASCADE,
+    CONSTRAINT fk_review_recipe FOREIGN KEY (recipeId) REFERENCES user_recipes(recipeId) ON DELETE CASCADE
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;

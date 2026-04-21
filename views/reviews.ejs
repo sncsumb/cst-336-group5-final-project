@@ -1,0 +1,46 @@
+<div class="reviews-container">
+    <div class="leave-review-section">
+        <h2>Leave a Review</h2>
+        <form action="/userRecipes/review" method="POST">
+            <input type="hidden" name="recipeId" value="<%= recipeId %>">
+            
+            <div class="rating-input">
+                <label>recipe rating</label>
+                <div class="radio-group">
+                    <% for(let i=1; i<=5; i++) { %>
+                        <div class="radio-item">
+                            <input type="radio" name="rating" value="<%= i %>" id="r<%= i %>" required>
+                            <label for="r<%= i %>"><%= i %></label>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="comment-input">
+                <label>comment</label>
+                <textarea name="comment" required></textarea>
+            </div>
+
+            <div class="submit-container">
+                <button type="submit" class="btn-submit-review">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="comments-display-section">
+        <h2>Comments</h2>
+        <hr>
+        <% if (reviews.length > 0) { %>
+            <% for (let review of reviews) { %>
+                <div class="comment-card">
+                    <h3><%= review.userName %></h3>
+                    <p class="rating-text">recipe rating <%= review.rating %>/5</p>
+                    <p class="comment-body"><%= review.comment %></p>
+                    <hr class="comment-divider">
+                </div>
+            <% } %>
+        <% } else { %>
+            <p>No reviews yet. Be the first to review!</p>
+        <% } %>
+    </div>
+</div>

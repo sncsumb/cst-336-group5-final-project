@@ -1,5 +1,6 @@
 <%- include('partials/header.ejs') %>
 <link rel="stylesheet" href="/css/viewRecipeStyles.css"/>
+<link rel="stylesheet" href="/css/reviews.css"/>
 <body>
     <main>
         <%- include('partials/nav.ejs') %>
@@ -43,6 +44,8 @@
                 <% } %>
             </div>
         </div>
+
+        <%- include('reviews.ejs', { reviews: reviews, recipeId: recipeId }) %>
 
     </main>
 </body>
