@@ -26,29 +26,41 @@
         <div class="sub-header">Please edit the ingredients and instructions below</div>
         
         <form method="POST" action="/userRecipes/edit">
-
+        <input type="hidden" name="recipeId" value="<%= recipeInfo[0].recipeId %>">
         <!-- Recipe Details -->
         <div class="details-container">
             <h3>Detatils</h3>
             <div class="subscript">Add your recipe details below</div>
 
             <div class="details-text" class="information-container">
-                <input type="hidden" name="recipeId" value="<%=recipeInfo[0].recipeId%>">
                 
                 Recipe name:<br>
                 <input type="text" name="recipeName" value="<%=recipeInfo[0].recipeName%>"><br>
                 
                 Brief Description:<br>
-                <input type="text" name="description"><br>
+                <input type="text" name="description" value="<%=recipeInfo[0].description%>"><br>
             
                 <div id="dropdown-container">
                     <div id="dropdown-item">
                         Cuisine Region:<br>
-                        <select name="area" id="area"></select>
+                        <select name="area" id="area" value="<%=recipeInfo[0].area%>">
+                            <% for (let i = 0; i < areaInfo.meals.length; i++) { %>
+                                <option value="<%=areaInfo.meals[i].strArea%>" <%= areaInfo.meals[i].strArea === recipeInfo[0].area ? 'selected' : '' %>>
+                                    <%= areaInfo.meals[i].strArea %>
+                                </option>
+                            <% } %>
+                        </select>
                     </div>
+                    
                     <div id="dropdown-item">
                         Category:<br>
-                        <select name="category" id="category"></select>
+                        <select name="category" id="category" value="<%=recipeInfo[0].category%>">
+                            <% for (let i = 0; i < catInfo.meals.length; i++) { %>
+                                <option value="<%=catInfo.meals[i].strCategory%>" <%= catInfo.meals[i].strCategory === recipeInfo[0].category ? 'selected' : '' %>>
+                                    <%= catInfo.meals[i].strCategory %>
+                                </option>
+                            <% } %>
+                        </select>
                     </div>
                 </div>
                 Course Type:<br>
@@ -57,7 +69,7 @@
                         ["breakfast","lunch","dinner","dessert","sides","starter","main entree","snacks"
                         ]; %>
                         <% options.forEach(function(type) { %>
-                            <input type="radio" id="<%= type %>" name="type" value="<%= type %>" class="radio">
+                            <input type="radio" id="<%= type %>" name="type" value="<%= type %>" class="radio" <%= recipeInfo[0].type === type ? 'checked' : '' %>
                             <label for="<%= type %>"><%= type %></label>
                         <%});%>
                 </div>
@@ -73,16 +85,6 @@
             <div class="subscript">Edit your ingredients below</div>
 
             <div id="ingredients-container" class="details-text">
-                <% for (let i = 0; i < recipeInfo[0].ingredients.length; i++) { %>
-                    <div class="ingredients-items">
-                        Quantity:<br>
-                        <input type="text" name="ingredients[<%= i %>][measurement]" value="<%=recipeInfo[0].ingredients[i].measurement%>"><br>
-                        Unit Measurement:<br>
-                        <input type="text" name="ingredients[<%= i %>][units]" value="<%=recipeInfo[0].ingredients[i].units%>"><br>
-                        Ingredient name:<br>
-                        <input type="text" name="ingredients[<%= i %>][ingredient]" value="<%=recipeInfo[0].ingredients[i].ingredient%>"><br>
-                    </div>    
-                <% } %> 
             </div>
                       
             <!-- Add New Ingredients -->
