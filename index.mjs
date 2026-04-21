@@ -67,7 +67,6 @@ app.post('/register', async (req, res) => {
 
 app.post('/login', async (req, res) => {
     const { username, password } = req.body;
-    console.log({ username, password });
     const sql = `SELECT * FROM users WHERE userName = ?`;
     
     try {
@@ -130,22 +129,31 @@ app.post('/userRecipes/new', async function(req, res) {
    let description = req.body.description;
    let area = req.body.area;
    let category = req.body.category;
-   let type = req.body.type;
+   let type = req.body.type || "";
    let image = req.body.image;
 
-   let quantity = req.body.quantity;
-   let measurement = req.body.measurements;
-   let ingredientName = req.body.ingredientName;
+   let quantity = req.body.quantity || [];
+   let measurement = req.body.measurements || [];
+   let ingredientName = req.body.ingredientName || [];
+   let instructions = req.body.instructions || [];
+   console.log(req.body);
 
-   let ingredients = JSON.stringify ([
-      {
-         measurement: quantity,
-         units: measurement,
-         ingredient: ingredientName
-      }
-   ]);
-
-   let instructions = JSON.stringify([req.body.instructions]);
+   // Save ingredients into an array
+   let ingredients = [];
+   // Validate that at least one ingredient is added
+   if (ingredientName.length == 0) {
+    return res.render("newUserRecipe", { ingredientMessage: "Add at least one ingredient" });
+   } else {
+    for (let i = 0; i < ingredientName.length; i++) {
+        ingredients.push ({
+                measurement: quantity[i] || "",
+                units: measurement[i] || "",
+                ingredient: ingredientName[i] || ""
+            });
+    }
+   }
+   ingredients = JSON.stringify(ingredients);
+   instructions = JSON.stringify(req.body.instructions);
 
    let sql = `INSERT INTO user_recipes
       (recipeName, userId, description, 

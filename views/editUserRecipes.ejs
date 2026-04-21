@@ -65,27 +65,35 @@
             <input type="text" name="image" value="<%=recipeInfo[0].image%>"><br>
         </div>
 
+        <hr>
+
         <!-- Ingredients -->
         <div class="details-cotainer">
             <h3>Ingredients</h3>
             <div class="subscript">Edit your ingredients below</div>
 
-        <% for (let i = 0; i < recipeInfo[0].ingredients.length; i++) { %>
-            Quantity:<br>
-            <input type="text" name="ingredients[<%= i %>][measurement]" value="<%=recipeInfo[0].ingredients[i].measurement%>"><br>
-            Unit Measurement:<br>
-            <input type="text" name="ingredients[<%= i %>][units]" value="<%=recipeInfo[0].ingredients[i].units%>"><br>
-            Ingredient name:<br>
-            <input type="text" name="ingredients[<%= i %>][ingredient]" value="<%=recipeInfo[0].ingredients[i].ingredient%>"><br>
-        <% } %>    
-        <!-- Add New Ingredients -->
-        <div id="addIngredient"></div>
-        <button type="button" id="addIngredientBtn">Add more ingredients</button>
+            <div id="ingredients-container" class="details-text">
+                <% for (let i = 0; i < recipeInfo[0].ingredients.length; i++) { %>
+                    <div class="ingredients-items">
+                        Quantity:<br>
+                        <input type="text" name="ingredients[<%= i %>][measurement]" value="<%=recipeInfo[0].ingredients[i].measurement%>"><br>
+                        Unit Measurement:<br>
+                        <input type="text" name="ingredients[<%= i %>][units]" value="<%=recipeInfo[0].ingredients[i].units%>"><br>
+                        Ingredient name:<br>
+                        <input type="text" name="ingredients[<%= i %>][ingredient]" value="<%=recipeInfo[0].ingredients[i].ingredient%>"><br>
+                    </div>    
+                <% } %> 
+            </div>
+                      
+            <!-- Add New Ingredients -->
+            <div id="addIngredient"></div>
+            <button type="button" id="addIngredientBtn">Add more ingredients</button>
+        </div>    
 
-        </div>
+        <hr>
 
         <!-- Instructions -->
-        <div class="edit-cotainer">
+        <div class="details-cotainer">
             <h3>Instructions</h3>
             <subtitles>Add your recipe details below</subtitles><br>
 

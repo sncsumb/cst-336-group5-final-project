@@ -36,7 +36,7 @@
                             Recipe name:<br>
                             <input type="text" name="recipeName" id="recipeName"><br>
                             Brief Description:<br>
-                            <input type="text" name="description"><br>
+                            <input type="text" name="description" id="description"><br>
 
                             <div id="dropdown-container">
                                 <div id="dropdown-item">
@@ -75,8 +75,12 @@
                     <div id="ingredients-container" class="details-text">
                         <div id="addIngredient"></div>
                     </div>
-        
+                    <!-- <input type="hidden" id="ingredient-hidden" /> -->
                     <button type="button" id="addIngredientBtn">Add more ingredients</button>
+
+                    <% if (typeof ingredientMessage != "undefined"){ %>
+                        <h3><%= ingredientMessage %></h3>
+                    <% } %>
                 </div>
 
 
@@ -95,7 +99,9 @@
                     <button type="button" id="addInstructionsBtn">Add more instructions</button>
                 </div>
                 <button>Add Recipe</button>
-
+                <% if (typeof message != "undefined"){ %>
+                    <h3><%= message %></h3>
+                <% } %>
                 </form>
             </div>
         </div>

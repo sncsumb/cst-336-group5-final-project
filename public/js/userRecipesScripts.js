@@ -1,15 +1,12 @@
 // Event listeners
 document.querySelector("#area").addEventListener("change", displayArea);
 document.querySelector("#category").addEventListener("change", displayCategory);
-// document.querySelector("#measurements").addEventListener("change", displayMeasurements);
 document.querySelector("#addIngredientBtn").addEventListener("click", addIngredient);
-// document.querySelector("#deleteIngredients").addEventListener("click", deleteIngredients);
 document.querySelector("#addInstructionsBtn").addEventListener("click", addInstructions);
 // document.querySelector("#deleteInstructions").addEventListener("click", deleteInstructions);
 
-
-
 // Global Variables
+let id = 0;
    
 // DETAILS
 // Course Type
@@ -52,15 +49,17 @@ function displayMeasurements() {
 function addIngredient() {
     let ingredient = document.querySelector("#addIngredient");
     const div = document.createElement(`div`);
+    const ingredientId = `ingredients-${id}`;
+    div.id = ingredientId;
     div.innerHTML += `
         <div class="ingredients-items">
             Quantity:<br>
-            <input class="ingredients-input" type="text" name="quantity">
+            <input class="ingredients-input" type="text" name="quantity[] required">
         </div>
     `;
     let select = `Measurements/Units:<br>
-    <select name="measurements" id="measurements><option value="">Select Units</option>`;
-    for (i=0; i<measurementsArray.length; i++) {
+    <select name="measurements[]" id="measurements" required><option value="">Select Units</option>`;
+    for (let i = 0; i < measurementsArray.length; i++) {
         select += `<option>${measurementsArray[i]}</option>`;
     }
     select += `</select>`;
@@ -68,23 +67,35 @@ function addIngredient() {
 
     div.innerHTML += `<div class="ingredients-items">
                             Ingredient name:<br>
-                            <input class="ingredients-input" type="text" name="ingredientName">
+                            <input class="ingredients-input" type="text" name="ingredientName[] required">
                     </div>
-                    Delete`
+                    <div id="deleteIngredient-${ingredientId}">Delete</div>`
 
     ingredient.appendChild(div);
   
+    //Delete
+    document.querySelector(`#deleteIngredient-${ingredientId}`).addEventListener("click",() => {
+        div.remove();
+    })
+    id += 1;
 }
 
 function addInstructions() {
     let instructions = document.querySelector("#addInstructions");
     const div = document.createElement("div");
-    div.innerHTML +=`Steps:<br>
-        <input type="text" name="instructions"><br>`;
-    
-    instructions.appendChild(div); 
+    const instructionsId = `instructions-${id}`;
+
+    div.innerHTML +=`Step ${id+1}:<br>
+        <input type="text" name="instructions" id="instructions" required>
+        <div id="deleteIngredient-${instructionsId}">Delete</div>`;
+    instructions.appendChild(div);
+
+    //Delete
+    document.querySelector(`#deleteIngredient-${instructionsId}`).addEventListener("click",() => {
+        div.remove;
+    })
+    id += 1;
 }
 
 displayArea();
 displayCategory();
-// displayMeasurements();
