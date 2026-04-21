@@ -1,3 +1,100 @@
-#recipe-img {
-    width: 200px;
-}
+<%- include('partials/header') %>
+<body>
+<%- include('partials/nav') %>
+<main class="recipe-list-main">
+
+    <section class="recipe-list-hero">
+        <div class="recipe-list-hero-content">
+            <h1>Discover New Recipes</h1>
+            <p>Explore a wide variety of delicious recipes!</p>
+        </div>
+    </section>
+
+    <div class="recipe-controls">
+        <form id="searchForm" action="/recipes" method="GET" class="recipe-search-form">
+            <div class="controls-row">
+                <select name="category" id="categoryFilter" class="category-select">
+                    <option value="">All Categories</option>
+                    <% categories.forEach(cat => { %>
+                        <option value="<%= cat.strCategory %>" <%= category === cat.strCategory ? 'selected' : '' %>>
+                            <%= cat.strCategory %>
+                        </option>
+                    <% }); %>
+                </select>
+
+                <div class="search-input-wrapper">
+                    <input type="text" name="search" id="searchInput" placeholder="Search recipes..." value="<%= search %>" class="search-input"/>
+                    <button type="submit" class="search-btn">Search</button>    
+                </div>
+
+                <% if (search || category) { %>
+                    <a href="/recipes" class="clear-btn">Clear</a>
+                <% } %>
+            </div>
+        </form>
+    </div>
+
+    <div class="results-info">
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p class="error-msg"><%= error %></p>
+        <% } else if (meals.length === 0) { %>
+            <p class="no-results">No recipes found. Try searching for something else! </p>
+        <% } else { %>
+            <p class="results-count">Showing <%= meals.length %> of <%= totalMeals %> recipes.</p>
+        <% } %>
+    </div>
+
+    <div class="recipe-grid" id="recipeGrid">
+        <% meals.forEach(meal => { %>
+            <a href="/recipes/<%= meal.idMeal %>" class="recipe-card">
+                <div class="recipe-card-img-wrapper">
+                    <img src="<%= meal.strMealThumb %>" alt="<%= meal.strMeal %>" class="recipe-card-img" loading="lazy"/>
+                </div>
+                <div class="recipe-card-body">
+                    <h3 class="recipe-card-title"><%= meal.strMeal %></h3>
+                    <% if (meal.strCategory) { %>
+                        <span class="recipe-card-tag"><%= meal.strCategory %></span>
+                    <% } %>
+                    <% if (meal.strArea) { %>
+                        <span class="recipe-card-tag area"><%= meal.strArea %></span>
+                    <% } %>
+                </div>
+            </a>
+        <% }); %>
+    </div>
+
+    <% if (totalPages > 1) { %>
+        <div class="pagination">
+            <% if (currentPage > 1) { %>
+                <a href="/recipes?<%= search ? 'search=' + encodeURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=1" class="pagination-btn">First</a>
+                <a href="/recipes?<%= search ? 'search=' + encodeURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=<%= currentPage - 1 %>" class="pagination-btn">Previous</a>
+            <% } %>
+
+            <div class="pagination-numbers">
+                <%
+                    let startPage = Math.max(1, currentPage - 2);
+                    let endPage = Math.min(totalPages, currentPage + 2);
+                    if (endPage - startPage < 4) {
+                        startPage = Math.max(1, endPage - 4);
+                    }
+                    for (let i = startPage; i <= endPage; i++) {
+                %>
+                    <% if (i === currentPage) { %>
+                        <span class="pagination-number active"><%= i %></span>
+                    <% } else { %>
+                        <a href="/recipes?<%= search ? 'search=' + encodURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=<%= i %>" class="pagination-number"><%= i %></a>
+                    <% } %>
+                <% } %>
+            </div>
+
+            <% if (currentPage < totalPages) { %>
+                <a href="/recipes?<%= search ? 'search=' + encodeURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=<%= currentPage + 1 %>" class="pagination-btn">Next</a>
+                <a href="/recipes?<%= search ? 'search=' + encodeURIComponent(search) + '&' : '' %><%= category ? 'category=' + encodeURIComponent(category) + '&' : '' %>page=<%= totalPages %>" class="pagination-btn">Last</a>
+            <% } %>
+        </div>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>
+<script src="/js/recipes.js"></script>
+</body>
