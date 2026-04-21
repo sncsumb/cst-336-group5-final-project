@@ -2,84 +2,88 @@
 <body>
 <%- include('partials/nav') %>
 
-<main class="recipe-main">
+<main>
     <% if (typeof error !== 'undefined' && error) { %>
-        <div class="recipe-error">
+        <div class="recipe-error" style="text-align: center; padding: 50px;">
             <p><%= error %></p>
-            <a href="/recipes" class="back-link">Back to Recipes</a>
+            <a href="/recipes" class="clear-btn">Back to Recipes</a>
         </div>
 
     <% } else if (!meal) { %>
-        <div class="recipe-error">
+        <div class="recipe-error" style="text-align: center; padding: 50px;">
             <p>Recipe not found.</p>
-            <a href="/recipes" class="back-link">Back to Recipes</a>
+            <a href="/recipes" class="clear-btn">Back to Recipes</a>
         </div>
-
+    
     <% } else { %>
-        <a href="/recipes" class="back-link">Back to Recipes</a>
+        <section class="recipe-hero">
+            <div class="recipe-hero-content">
+                <div class="recipe-title-area">
+                    <a href="/recipes" style="color: #70c057; text-decoration: none; font-weight: 600;">Back to Recipes</a>
+                    <h1 class="recipe-title"><%= meal.strMeal %></h1>
 
-        <div class="recipe-header">
-            <div class="recipe-header-text">
-                <h1 class="recipe-title"><%= meal.strMeal %></h1>
-                <div class="recipe-tags">
-                    <% if (meal.strCategory) { %><span class="recipe-tag"><%= meal.strCategory %></span><% } %>
-                    <% if (meal.strArea) { %><span class="recipe-tag area"><%= meal.strArea %></span><% } %>
+                    <div class="recipe-meta-tags">
+                        <% if (meal.strCategory) { %><span class="tag"><%= meal.strCategory %></span><% } %>
+                        <% if (meal.strArea) { %><span class="tag"><%= meal.strArea %></span><% } %>
+                    </div>
+
+                    <% if (meal.strYoutube) { %>
+                        <div style="margin-top: 25px;">
+                            <a href="<%= meal.strYoutube %>" target="_blank" class="browse-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; width: 200px;">Watch on Youtube</a>
+                        </div>
+                    <% } %>
                 </div>
-                <% if (meal.strYoutube) { %>
-                    <a href="<%= meal.strYoutube %>" target="_blank" class="youtube-link">Watch on YouTube</a>
-                <% } %>
-            </div>
-            <div class="recipe-header-img">
-                <img src="<%= meal.strMealThumb %>" alt="<%= meal.strMeal %>" class="recipe-hero-img" />
-            </div>
-        </div>
 
-        <div class="recipe-content">
-            <section class="recipe-ingredients-section">
+                <div class="recipe-main-img-container">
+                    <img src="<%= meal.strMealThumb %>" alt="<%= meal.strMeal %>" />
+                </div>
+            </div>
+        </section>
+
+        <section class="recipe-content-container">
+            <aside id="ingredients">
                 <h2>Ingredients</h2>
                 <ul class="ingredients-list">
                     <% ingredients.forEach(item => { %>
-                        <li class="ingredient-item">
-                            <span class="ingredient-measure"><%= item.measure %></span>
-                            <span class="ingredient-name"><%= item.ingredient %></span>
+                        <li>
+                            <strong><%= item.measurement %></strong> <%= item.ingredient %>
                         </li>
                     <% }); %>
                 </ul>
 
                 <% if (nutrition) { %>
                     <div class="nutrition-panel">
-                        <h3>Nutritional Info</h3>
-                        <p class="nutrition-source">Per 100g of <em><%= nutrition.foodName %></em></p>
+                        <h3>Nutrition</h3>
+                        <p class="nutrition-source">Per 100g</p>
                         <ul class="nutrition-list">
                             <li><span>Calories</span><strong><%= nutrition.calories %></strong></li>
                             <li><span>Protein</span><strong><%= nutrition.protein %></strong></li>
-                            <li><span>Total Fat</span><strong><%= nutrition.fat %></strong></li>
+                            <li><span>Fat</span><strong><%= nutrition.fat %></strong></li>
                             <li><span>Carbohydrates</span><strong><%= nutrition.carbs %></strong></li>
-                            <li><span>Fiber</span><strong><%= nutrition.fiber %></strong></li>
-                            <li><span>Sodium</span><strong><%= nutrition.sodium %></strong></li>
                         </ul>
                     </div>
                 <% } %>
-            </section>
+            </aside>
 
-            <section class="recipe-instructions-section">
+            <article id="instructions">
                 <h2>Instructions</h2>
                 <% if (meal.strInstructions) { %>
                     <% const steps = meal.strInstructions.split('\r\n').filter(s => s.trim()); %>
                     <% steps.forEach((step, index) => { %>
-                        <div class="instruction-step">
-                            <span class="step-number">Step <%= index + 1 %>:</span>
-                            <p class="step-text"><%= step %></p>
+                        <div class="step-item">
+                            <span class="step-number">Step <%= index + 1 %></span>
+                            <p><%= step %></p>
                         </div>
                     <% }) %>
-                <% } else { %>
+                <% } else {%>
                     <p>No instructions available.</p>
                 <% } %>
-            </section>
-        </div>
+            </article>
+        </section>
     <% } %>
 </main>
+
 <%- include('partials/footer') %>
-<link rel="stylesheet" href="/css/recipesStyles.css"/>
+<link rel="stylesheet" href="/css/viewRecipeStyles.css">
 <script src="/js/recipe.js"></script>
 </body>
