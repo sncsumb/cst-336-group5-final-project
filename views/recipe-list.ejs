@@ -3,10 +3,12 @@
 <%- include('partials/nav') %>
 <main class="recipe-list-main">
 
-    <div class="recipe-list-hero">
-        <h1>Discover New Recipes</h1>
-        <p>Explore a wide variety of delicious recipes!</p>
-    </div>
+    <section class="recipe-list-hero">
+        <div class="recipe-list-hero-content">
+            <h1>Discover New Recipes</h1>
+            <p>Explore a wide variety of delicious recipes!</p>
+        </div>
+    </section>
 
     <div class="recipe-controls">
         <form id="searchForm" action="/recipes" method="GET" class="recipe-search-form">
@@ -94,6 +96,5 @@
 </main>
 
 <%- include('partials/footer') %>
-<link rel="stylesheet" href="/css/recipesStyles.css">
 <script src="/js/recipes.js"></script>
 </body>
