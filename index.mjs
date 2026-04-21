@@ -17,7 +17,7 @@ app.use(express.urlencoded({extended:true}));
 app.use(session({
     secret: 'recipe-nest-secret',
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false //changed from false to true
 }));
 
 app.use((req, res, next) => {
@@ -67,6 +67,7 @@ app.post('/register', async (req, res) => {
 
 app.post('/login', async (req, res) => {
     const { username, password } = req.body;
+    console.log({ username, password });
     const sql = `SELECT * FROM users WHERE userName = ?`;
     
     try {
@@ -75,7 +76,9 @@ app.post('/login', async (req, res) => {
             const match = await bcrypt.compare(password, rows[0].password);
             if (match) {
                 req.session.authenticated = true;
-                req.session.user = rows[0];
+                //req.session.user = rows[0]; rows[0] saves all information, including password
+                req.session.userId = rows[0].userId;
+                req.session.user = rows[0].userName;
                 return res.redirect('/userRecipes');
             }
         }
@@ -90,6 +93,7 @@ app.get('/logout', (req, res) => {
     res.redirect('/');
 });
 
+// ABOUT PAGE
 app.get('/about', (req, res) => {
    res.render('about');
 });
@@ -97,23 +101,31 @@ app.get('/about', (req, res) => {
 // Display the list of user made recipes
 app.get('/userRecipes', async function(req, res) {
    // Redirect to sign-in if no user is in session
-   if (!req.session.user) {
+
+   if (!req.session.userId) {
        return res.redirect('/sign-in');
    }
    
+   let userId = req.session.userId; //obtain userId to display user specific recipes
+   let userName = req.session.user;
+
    let sql = `SELECT *
-   FROM user_recipes
-   ORDER BY dateCreated`;
-   const [rows] = await pool.query(sql);
-   res.render('userRecipes', {"userRecipes":rows});
+      FROM user_recipes
+      WHERE userId = ?
+      ORDER BY dateCreated`;
+   const [rows] = await pool.query(sql, [userId]);
+   res.render('userRecipes', {"userRecipes":rows, "user":userName });
 });
 
 // New Recipe Page
 app.get('/userRecipes/new', async(req, res) => {
    res.render("newUserRecipe");
 });
+
 // Add new recipe
 app.post('/userRecipes/new', async function(req, res) {
+    let userId = req.session.userId; //obtain userId to display user specific recipes
+    console.log(userId);
    let recipeName = req.body.recipeName;
    let description = req.body.description;
    let area = req.body.area;
@@ -136,14 +148,13 @@ app.post('/userRecipes/new', async function(req, res) {
    let instructions = JSON.stringify([req.body.instructions]);
 
    let sql = `INSERT INTO user_recipes
-      (recipeName, description, 
-         ingredients,
-         instructions,
-         image,
-         area, category, type)
-      VALUE(?,?,?,?,?,?,?,?)`;
+      (recipeName, userId, description, 
+        ingredients,
+        instructions,
+        image, area, category, type)
+      VALUE(?,?,?,?,?,?,?,?,?)`;
    let params = [
-      recipeName, description,
+      recipeName, userId, description,
       ingredients,
       instructions,
       image, area, category, type
@@ -154,7 +165,7 @@ app.post('/userRecipes/new', async function(req, res) {
 
 // Edit user recipe page
 app.get('/userRecipes/edit', async function(req, res) {
-   let recipeId = req.query.recipeId; //receive recipeID when clicking on edit button for that recipe
+   let recipeId = req.query.recipeId; //receive recipeId when clicking on edit button for that recipe
    let sql = `SELECT *
       FROM user_recipes
       WHERE recipeId = ${recipeId}`;

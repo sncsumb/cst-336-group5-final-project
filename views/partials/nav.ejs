@@ -4,17 +4,15 @@
     <nav><a href="/"> Home </a>
         <a href="/about"> About </a>
         <a href="/recipes"> Recipes </a>
-        <!-- <a href="/userRecipes"> My Recipes </a> -->
-        <!-- <a href="/sign-in"> Sign In </a> -->
+        <a href="/userRecipes"> My Recipes </a>
         <% if (user) { %>
             <div class="user-dropdown">
                 <div class="profile-trigger">
                     <div class="profile-icon"></div>
-                    <span class="username-text"><%= user.userName %></span>
+                    <span class="username-text"><%= user %></span>
                 </div>
                 <div class="dropdown-content">
-                    <a href="/favorites">Favorites</a>
-                    <a href="/create-recipe">Create Recipe</a>
+                    <a href="/userRecipes/new">Create Recipe</a>
                     <a href="/userRecipes">My Recipes</a>
                     <a href="/logout" class="logout-link">Logout</a>
                 </div>
