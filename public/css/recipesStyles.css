@@ -3,7 +3,6 @@
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    /* justify-content: space-between; */
     gap: 33px;
     max-width: 100%;
 }
@@ -38,7 +37,6 @@
     background-color: #322D2D;
     width: 100%;
     height: 100px;
-    /* margin: 0 auto; */
 }
 
 #recipe-button {

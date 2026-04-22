@@ -1,105 +1,114 @@
 <%- include('partials/header.ejs') %>
-<link href="https://fonts.googleapis.com/css2?family=Yantramanav:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/userRecipesStyles.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Yantramanav:wght@100;300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/userRecipesStyles.css" />
 
-<body>
-    <main>
-        <%- include('partials/nav.ejs') %>
-        <div class="header-container">
-            <div id="header-text-container">
-                <h1>Adding New Recipe</h1>
-                <p>Create a new recipe here!</p>
-            </div>
-            <img src="/img/header-img.png" id="image-header">
-        </div>
-
-        <div class="user-container">
-            <form action="/userRecipes/new">
-                <button id="recipe-button">Save Recipe +</button>
-                <a href="/userRecipes">Cancel</a>
-            </form>
-        </div>
-
-        <div id="main-container">
-            <h2>Recipe Details</h2>
-            <div class="sub-header">Please add your recipe details, ingredients, and instructions below</div>
-
-                <form method="POST" action="/userRecipes/new"> 
-                 
-                <!-- Recipe Details -->
-                <div class="details-container">
-                        <h3>Details</h3>
-                        <div class="subscript">Add your recipe details below</div>
-
-                        <div class="details-text" class="information-container">
-                            Recipe name:<br>
-                            <input type="text" name="recipeName" id="recipeName"><br>
-                            Brief Description:<br>
-                            <input type="text" name="description" id="description"><br>
-
-                            <div id="dropdown-container">
-                                <div id="dropdown-item">
-                                    Cuisine Region:<br>
-                                    <select name="area" id="area"></select>
-                                </div>
-                                <div id="dropdown-item">
-                                    Category:<br>
-                                    <select name="category" id="category"></select>
-                                </div>
-                            </div>
-
-                            Course Type:<br>
-                            <div id="radio-container">
-                                <% const options = 
-                                    ["breakfast","lunch","dinner","dessert","sides","starter","main entree","snacks"
-                                    ]; %>
-                                    <% options.forEach(function(type) { %>
-                                        <input type="radio" id="<%= type %>" name="type" value="<%= type %>" class="radio">
-                                        <label for="<%= type %>"><%= type %></label>
-                                    <%});%>
-                            </div>
-                        
-                            Image:
-                            <input type="text" name="image"><br>
-                            <!-- <button name="image">Upload Image</button> -->
-                        </div>
-                    <!-- </div> -->
-                </div>
-
-                <hr>
-                <!-- Ingredients -->
-                <div class="details-container">
-                    <h3>Ingredients</h3>
-                    <div class="subscript">Add your ingredients below</div>
-                    <div id="ingredients-container" class="details-text">
-                        <div id="addIngredient"></div>
+    <body>
+        <main>
+            <%- include('partials/nav.ejs') %>
+                <div class="header-container">
+                    <div id="header-text-container">
+                        <h1>Adding New Recipe</h1>
+                        <p>Create a new recipe here!</p>
                     </div>
-                    <!-- <input type="hidden" id="ingredient-hidden" /> -->
-                    <button type="button" id="addIngredientBtn">Add more ingredients</button>
-
-                    <% if (typeof ingredientMessage != "undefined"){ %>
-                        <h3><%= ingredientMessage %></h3>
-                    <% } %>
+                    <img src="/img/header-img.png" id="image-header">
                 </div>
 
-                <hr>
-
-                <!-- Instructions -->
-                <div class="details-container">
-                    <h3>Instructions</h3>
-                    <div class="subscript">Add your instructions below</div>
-                    <div id="addInstructions"></div>
-                    <button type="button" id="addInstructionsBtn">Add more instructions</button>
+                <div class="user-container">
+                    <form action="/userRecipes/new">
+                            <button class="ctrlSubmitBtn">Save Recipe</button>
+                            <a href="/userRecipes" class="ctrlCancelBtn details-text">Cancel</a>
+                    </form>
                 </div>
-                <button>Add Recipe</button>
-                <% if (typeof message != "undefined"){ %>
-                    <h3><%= message %></h3>
-                <% } %>
-                </form>
-            </div>
-        </div>
-    </main>
 
-    <script src="/js/userRecipesScripts.js"></script>
-</body>
+                <div id="main-container">
+                    <h2>Recipe Details</h2>
+                    <div class="sub-header">Please add your recipe details, ingredients, and instructions below</div>
+
+                    <form method="POST" action="/userRecipes/new">
+
+                        <!-- Recipe Details -->
+                        <div class="details-container">
+                            <h3>Details</h3>
+                            <div class="subscript">Add your recipe details below</div>
+
+                            <div class="details-text" class="information-container">
+                                Recipe name:<br>
+                                <input type="text" name="recipeName" id="recipeName"><br>
+                                Brief Description:<br>
+                                <input type="text" name="description" id="description"><br>
+
+                                <div id="dropdown-container">
+                                    <div id="dropdown-item">
+                                        Cuisine Region:<br>
+                                        <select name="area" id="area"></select>
+                                    </div>
+                                    <div id="dropdown-item">
+                                        Category:<br>
+                                        <select name="category" id="category"></select>
+                                    </div>
+                                </div>
+
+                                Course Type:<br>
+                                <div id="radio-container">
+                                    <% const options=["breakfast","lunch","dinner","dessert","sides","starter","main entree","snacks" ]; %>
+                                        <% options.forEach(function(type) { %>
+                                            <input type="radio" id="<%= type %>" name="type" value="<%= type %>"
+                                                class="radio">
+                                            <label for="<%= type %>">
+                                                <%= type %>
+                                            </label>
+                                            <%});%>
+                                </div>
+
+                                Image:
+                                <input type="text" name="image"><br>
+                                <!-- <button name="image">Upload Image</button> -->
+                            </div>
+                        </div>
+
+                        <hr>
+                        <!-- Ingredients -->
+                        <div class="details-container">
+                            <h3>Ingredients</h3>
+                            <div class="subscript">Add your ingredients below</div>
+                            <!-- Add New Ingredients -->
+                            <div id="addIngredient" class="ingredients-row details-text"></div>
+                            <button type="button" id="addIngredientBtn" class="addBtn">Add more ingredients</button>
+
+                            <% if (typeof ingredientMessage !="undefined" ){ %>
+                                <div class="errorMessage details-text">
+                                    <%= ingredientMessage %>
+                                </div>
+                                <% } %>
+                        </div>
+
+                        <hr>
+
+                        <!-- Instructions -->
+                        <div class="details-container">
+                            <h3>Instructions</h3>
+                            <div class="subscript">Add your instructions below</div>
+                            <div id="addInstructions"></div>
+                            <button type="button" class="addBtn">Add more instructions</button>
+                        </div>
+
+                        <div class="details-text">
+                            <button type="button" class="submitBtn">Add Recipe</button>
+                            <a href="/userRecipes" class="cancelBtn">Cancel</a>
+                        </div>
+                        <% if (typeof message !="undefined" ){ %>
+                            <h3>
+                                <%= message %>
+                            </h3>
+                            <% } %>
+                    </form>
+                </div>
+                </div>
+        </main>
+
+        <script src="/js/userRecipesScripts.js"></script>
+    </body>

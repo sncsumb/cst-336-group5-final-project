@@ -247,8 +247,7 @@ app.post('/userRecipes/edit', async function (req, res) {
         req.body.recipeId
     ];
     const [rows] = await pool.query(sql, params);
-    console.log('hererere')
-    res.redirect(`/userRecipes/view?recipeId=${recipeId}`);
+    res.redirect(`/userRecipes/view?recipeId=${recipeId}`, {successMessage: "Recipe saved!"});
 });
 
 // View user recipes
