@@ -1,5 +1,7 @@
 // Event listeners
-document.querySelector("#addIngredientBtn").addEventListener("click", addIngredient);
+// document.querySelector("#area").addEventListener("change", displayArea);
+// document.querySelector("#category").addEventListener("change", displayCategory);
+document.querySelector("#addIngredientBtn").addEventListener("click", addIngredients);
 document.querySelector("#addInstructionsBtn").addEventListener("click", addInstructions);
 
 // Global Variables
@@ -9,11 +11,38 @@ let id = 0;
 const measurementsArray = ["tsp", "tbsp", "fl oz", "cups", "pt", "qt", "gal", "ml",
     "l", "dl", "oz", "lb", "g", "kg", "mg", "pinch", "handful"];
 
+// Display Cuisine Area
+async function displayArea() {
+    let url = 'https://www.themealdb.com/api/json/v1/1/list.php?a=list';
+    let response = await fetch(url);
+    let data = await response.json();
+    let cuisineArea = document.querySelector("#area");
+
+    cuisineArea.innerHTML = "";
+    for (i=0; i < data.meals.length; i++) {
+        cuisineArea.innerHTML += `<option value="${data.meals[i].strArea}">${data.meals[i].strArea}</option>`;
+    }
+}
+
+async function displayCategory() {
+    let url = 'https://www.themealdb.com/api/json/v1/1/list.php?c=list';
+    let response = await fetch(url);
+    let data = await response.json();
+    console.log("heredisplay");
+    console.log(data);
+    let cuisineCategory = document.querySelector("#category");
+
+    cuisineCategory.innerHTML = "";
+    for (let i=0; i < data.meals.length; i++) {
+        cuisineCategory.innerHTML += `<option value="${data.meals[i].strCategory}">${data.meals[i].strCategory}</option>`;
+    }
+}
+
 // Create measurements/units dropdown menu
 function displayMeasurements() {
     let measurements = `<select name="measurements" id="measurements">
     <option value=""></option>`;
-    for (i = 0; i < measurementsArray.length; i++) {
+    for (let i = 0; i < measurementsArray.length; i++) {
         measurements.innerHTML += `<option>${measurementsArray[i]}</option>`;
     }
     measurements += `</select>`;
@@ -27,7 +56,7 @@ async function addInitialIngredient() {
     let response = await fetch(`/userRecipes/ingredients?recipeId=${recipeId}`);
     let data = await response.json();
 
-    let ingredient = document.querySelector("#addIngredient");
+    let ingredient = document.querySelector("#addIngredients");
     for (let i = 0; i < data.ingredients.length; i++) {
         const div = document.createElement(`div`);
         const ingredientId = `ingredients-${id}`;
@@ -71,8 +100,8 @@ async function addInitialIngredient() {
 }
 
 // Add new ingredients
-async function addIngredient() {
-    let ingredient = document.querySelector("#addIngredient");
+async function addIngredients() {
+    let ingredient = document.querySelector("#addIngredients");
     const div = document.createElement(`div`);
     const ingredientId = `ingredients-${id}`;
     div.id = ingredientId;
@@ -114,7 +143,7 @@ function addInstructions() {
     const instructionsId = `instructions-${id}`;
 
     div.innerHTML += `Step:<br>
-        <input type="text" name="instructions" id="instructions" required>
+        <input type="text" name="instructions[]" id="instructionsInput" required>
         <button id="deleteInstructions-${instructionsId}" class="instrDeleteBtn">Delete</button>`;
     instructions.appendChild(div);
 
@@ -125,4 +154,16 @@ function addInstructions() {
     id += 1;
 }
 
+// document.addEventListener("DOMContentLoaded", () => {
+//     displayCategory();
+//     displayArea();
+//     addInitialIngredient();
+
+//     if (document.querySelector("#addIngredients")) {
+//         addInitialIngredient();
+//     }
+// });
+
+ displayCategory();
+displayArea();
 addInitialIngredient();

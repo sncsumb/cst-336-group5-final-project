@@ -17,13 +17,6 @@
                     <img src="/img/header-img.png" id="image-header">
                 </div>
 
-                <div class="user-container">
-                    <form action="/userRecipes/new">
-                            <button class="ctrlSubmitBtn">Save Recipe</button>
-                            <a href="/userRecipes" class="ctrlCancelBtn details-text">Cancel</a>
-                    </form>
-                </div>
-
                 <div id="main-container">
                     <h2>Recipe Details</h2>
                     <div class="sub-header">Please add your recipe details, ingredients, and instructions below</div>
@@ -66,7 +59,6 @@
 
                                 Image:
                                 <input type="text" name="image"><br>
-                                <!-- <button name="image">Upload Image</button> -->
                             </div>
                         </div>
 
@@ -76,7 +68,7 @@
                             <h3>Ingredients</h3>
                             <div class="subscript">Add your ingredients below</div>
                             <!-- Add New Ingredients -->
-                            <div id="addIngredient" class="ingredients-row details-text"></div>
+                            <div id="addIngredients" class="ingredients-row details-text"></div>
                             <button type="button" id="addIngredientBtn" class="addBtn">Add more ingredients</button>
 
                             <% if (typeof ingredientMessage !="undefined" ){ %>
@@ -93,11 +85,11 @@
                             <h3>Instructions</h3>
                             <div class="subscript">Add your instructions below</div>
                             <div id="addInstructions"></div>
-                            <button type="button" class="addBtn">Add more instructions</button>
+                            <button type="button" id="addInstructionsBtn" class="addBtn">Add more instructions</button>
                         </div>
 
                         <div class="details-text">
-                            <button type="button" class="submitBtn">Add Recipe</button>
+                            <button type="submit" class="submitBtn">Add Recipe</button>
                             <a href="/userRecipes" class="cancelBtn">Cancel</a>
                         </div>
                         <% if (typeof message !="undefined" ){ %>
@@ -107,7 +99,7 @@
                             <% } %>
                     </form>
                 </div>
-                </div>
+            </div>
         </main>
 
         <script src="/js/userRecipesScripts.js"></script>

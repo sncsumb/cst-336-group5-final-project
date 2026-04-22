@@ -17,13 +17,6 @@
                     <img src="/img/header-img.png" id="image-header">
                 </div>
 
-                <div class="user-container">
-                    <form action="/userRecipes/new">
-                            <button class="ctrlSubmitBtn">Update Recipe</button>
-                            <a href="/userRecipes" class="ctrlCancelBtn details-text">Cancel</a>
-                    </form>
-                </div>
-
                 <div id="main-container">
                     <h2>Recipe Details</h2>
                     <div class="sub-header">Please edit the ingredients and instructions below</div>
@@ -93,7 +86,7 @@
                             <h3>Ingredients</h3>
                             <div class="subscript">Edit your ingredients below</div>
                             <!-- Add New Ingredients -->
-                            <div id="addIngredient" class="ingredients-row details-text"></div>
+                            <div id="addIngredients" class="ingredients-row details-text"></div>
                             <button type="button" id="addIngredientBtn" class="addBtn">Add more ingredients</button>
                         </div>
 
@@ -119,19 +112,11 @@
                         </div>
 
                         <div class="details-text"> 
-                            <button type="button" class="submitBtn">Update Recipe</button>
+                            <button type="submit" class="submitBtn">Update Recipe</button>
                         <a href="/userRecipes" class="cancelBtn">Cancel</a>
                     </div> 
-                       
-
-                        <% if (typeof successMessage !="undefined" ){ %>
-                            <h3>
-                                <%= successMessage %>
-                            </h3>
-                        <% } %>
-                    </form>
-                </div>
+                </form>
+            </div>
         </main>
         <script src="/js/userRecipesScripts.js"></script>
-
     </body>

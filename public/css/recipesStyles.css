@@ -2,6 +2,7 @@
 #recipe-container {
     display: flex;
     flex-direction: row;
+    justify-content: space-between;
     flex-wrap: wrap;
     gap: 33px;
     max-width: 100%;
@@ -24,9 +25,26 @@
     flex-direction: row;
     gap: 20px;
 }
+
 #recipe-img {
     width: 300px;
     margin-top: 10px;
+}
+
+h3 {
+    margin-top: -10px;
+}
+
+#search-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+#recipe-container-search {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
 }
 
 .user-container {

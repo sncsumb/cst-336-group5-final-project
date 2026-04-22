@@ -100,19 +100,19 @@ app.get('/about', (req, res) => {
 // Display the list of user made recipes
 app.get('/userRecipes', async function (req, res) {
     // Redirect to sign-in if no user is in session
-
     if (!req.session.userId) {
         return res.redirect('/sign-in');
     }
 
     let userId = req.session.userId; //obtain userId to display user specific recipes
     let userName = req.session.user;
-
+    // Display User Recipes
     let sql = `SELECT *
       FROM user_recipes
       WHERE userId = ?
       ORDER BY dateCreated`;
     const [rows] = await pool.query(sql, [userId]);
+
     res.render('userRecipes', { "userRecipes": rows, "user": userName });
 });
 
@@ -133,7 +133,7 @@ app.post('/userRecipes/new', async function (req, res) {
     let image = req.body.image;
 
     let quantity = req.body.quantity || [];
-    let measurement = req.body.measurements || [];
+    let measurement = req.body.measurement || [];
     let ingredientName = req.body.ingredientName || [];
     let instructions = req.body.instructions || [];
 
@@ -247,7 +247,7 @@ app.post('/userRecipes/edit', async function (req, res) {
         req.body.recipeId
     ];
     const [rows] = await pool.query(sql, params);
-    res.redirect(`/userRecipes/view?recipeId=${recipeId}`, {successMessage: "Recipe saved!"});
+    res.redirect(`/userRecipes/view?recipeId=${recipeId}`);
 });
 
 // View user recipes
