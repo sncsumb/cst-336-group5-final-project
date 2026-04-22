@@ -1,6 +1,8 @@
 .reviews-container {
     width: 100%;
-    padding: 10px;
+    max-width: 1300px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
 }
 
 .leave-review-section {

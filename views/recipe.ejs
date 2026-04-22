@@ -80,10 +80,13 @@
                 <% } %>
             </article>
         </section>
+
+        <%- include('reviews.ejs', { reviews: reviews, recipeId: recipeId }) %>
     <% } %>
 </main>
 
 <%- include('partials/footer') %>
+<link rel="stylesheet" href="/css/reviews.css">
 <link rel="stylesheet" href="/css/viewRecipeStyles.css">
 <script src="/js/recipe.js"></script>
 </body>

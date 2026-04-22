@@ -203,24 +203,11 @@ app.get("/userRecipes/view", async function(req, res) {
     let sql = `SELECT *
         FROM user_recipes
         WHERE recipeId = ${recipeId}`;
-    const [recipeRows] = await pool.query(sql);
+    const [rows] = await pool.query(sql);
 
-    // Fetch Reviews with Usernames
-    let reviewSql = `
-        SELECT r.*, u.userName 
-        FROM user_reviews r
-        JOIN users u ON r.userId = u.userId
-        WHERE r.recipeId = ?
-        ORDER BY r.dateCreated DESC`;
-    const [reviewRows] = await pool.query(reviewSql, [recipeId]);
-
-    console.log(recipeRows);
-    console.log(recipeRows[0].ingredients[0]);
-    res.render("viewUserRecipe", {
-        "recipeInfo": recipeRows, 
-        "reviews": reviewRows,
-        "recipeId": recipeId 
-    });
+    console.log(rows);
+    console.log(rows[0].ingredients[0]);
+    res.render("viewUserRecipe", { "recipeInfo": rows });
 });
 
 // Delete user recipes
@@ -236,7 +223,7 @@ app.get("/userRecipes/delete", async function (req, res) {
 });
 
 // Post Review Route
-app.post("/userRecipes/review", async function(req, res) {
+app.post("/recipes/review", async function(req, res) {
     if (!req.session.userId) {
         return res.redirect('/sign-in');
     }
@@ -247,7 +234,8 @@ app.post("/userRecipes/review", async function(req, res) {
     let sql = `INSERT INTO user_reviews (userId, recipeId, rating, comment) VALUES (?, ?, ?, ?)`;
     await pool.query(sql, [userId, recipeId, rating, comment]);
 
-    res.redirect(`/userRecipes/view?recipeId=${recipeId}`);
+    res.redirect(`/recipes/${recipeId}`);
+});
 
 // recipe list page
 app.get('/recipes', async (req, res) => {
@@ -358,10 +346,20 @@ app.get('/recipes/:id', async (req, res) => {
             }
         }
 
-        res.render('recipe', { meal, ingredients, nutrition, error: null });
+        // Fetch Reviews for this specific MealDB ID ---
+        let reviewSql = `
+            SELECT r.*, u.userName 
+            FROM user_reviews r
+            JOIN users u ON r.userId = u.userId
+            WHERE r.recipeId = ?
+            ORDER BY r.dateCreated DESC`;
+
+        const [reviewRows] = await pool.query(reviewSql, [mealId]);
+
+        res.render('recipe', { meal, ingredients, nutrition, reviews: reviewRows, recipeId: mealId, error: null });
     } catch (err) {
         console.error('Recipe page error:', err);
-        res.render('recipe', { meal: null, ingredients: [], nutrition: null, error: 'Failed to load recipe.' });
+       res.render('recipe', { meal: null, ingredients: [], nutrition: null, reviews: [], recipeId: mealId, error: 'Failed to load recipe.' });
     }
 });
 
@@ -377,6 +375,4 @@ app.get("/dbTest", async(req, res) => {
 
 app.listen(3000, ()=>{
     console.log("Express server running")
-})
-
-
+});
