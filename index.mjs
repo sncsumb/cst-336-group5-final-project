@@ -275,9 +275,6 @@ app.get("/userRecipes/delete", async function (req, res) {
     res.redirect("/userRecipes");
 });
 
-app.get("/dbTest", async (req, res) => {
-    try {
-
 // recipe list page
 app.get('/recipes', async (req, res) => {
     const search = req.query.search || '';
