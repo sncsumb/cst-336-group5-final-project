@@ -1,6 +1,4 @@
 // Event listeners
-// document.querySelector("#area").addEventListener("change", displayArea);
-// document.querySelector("#category").addEventListener("change", displayCategory);
 document.querySelector("#addIngredientBtn").addEventListener("click", addIngredients);
 document.querySelector("#addInstructionsBtn").addEventListener("click", addInstructions);
 
