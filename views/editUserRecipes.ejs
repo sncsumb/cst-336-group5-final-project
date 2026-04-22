@@ -42,11 +42,10 @@
                                         <select name="area" id="area" value="<%=recipeInfo[0].area%>">
                                             <% for (let i=0; i < areaInfo.meals.length; i++) { %>
                                                 <option value="<%=areaInfo.meals[i].strArea%>"
-                                                    <%=areaInfo.meals[i].strArea===recipeInfo[0].area ? 'selected' : ''
-                                                    %>>
+                                                    <%= areaInfo.meals[i].strArea === recipeInfo[0].area ? 'selected' : '' %>>
                                                     <%= areaInfo.meals[i].strArea %>
                                                 </option>
-                                                <% } %>
+                                            <% } %>
                                         </select>
                                     </div>
                                 </div>
@@ -56,8 +55,7 @@
                                     <select name="category" id="category" value="<%=recipeInfo[0].category%>">
                                         <% for (let i=0; i < catInfo.meals.length; i++) { %>
                                             <option value="<%=catInfo.meals[i].strCategory%>"
-                                                <%=catInfo.meals[i].strCategory===recipeInfo[0].category ? 'selected'
-                                                : '' %>>
+                                                <%= catInfo.meals[i].strCategory === recipeInfo[0].category ? 'selected' : '' %>>
                                                 <%= catInfo.meals[i].strCategory %>
                                             </option>
                                             <% } %>
@@ -69,7 +67,7 @@
                                     <% const options=["breakfast","lunch","dinner","dessert","sides","starter","main entree","snacks" ]; %>
                                         <% options.forEach(function(type) { %>
                                             <input type="radio" id="<%= type %>" name="type" value="<%= type %>"
-                                                class="radio" <%=recipeInfo[0].type===type ? 'checked' : '' %>
+                                                class="radio" <%= recipeInfo[0].type === type ? 'checked' : '' %>
                                             <label for="<%= type %>">
                                                 <%= type %>
                                             </label>

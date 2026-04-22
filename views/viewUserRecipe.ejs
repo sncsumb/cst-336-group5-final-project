@@ -9,6 +9,14 @@
             <div id="header-text-container">
                 <h1><%=recipeInfo[0].recipeName%></h1>
                 <p><%=recipeInfo[0].description%></p>
+                <div class="tags-container">
+                    <div class="tags-items">
+                        <%=recipeInfo[0].area%>
+                    </div>
+                    <div class="tags-items">
+                        <%=recipeInfo[0].category%>
+                    </div>
+                </div>
             </div>
             <div class="img-container">
                 <img src="<%= recipeInfo[0].image %>" class="image-header">

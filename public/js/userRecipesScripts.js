@@ -18,7 +18,6 @@ async function displayArea() {
     let data = await response.json();
     let cuisineArea = document.querySelector("#area");
 
-    cuisineArea.innerHTML = "";
     for (i=0; i < data.meals.length; i++) {
         cuisineArea.innerHTML += `<option value="${data.meals[i].strArea}">${data.meals[i].strArea}</option>`;
     }
@@ -32,7 +31,6 @@ async function displayCategory() {
     console.log(data);
     let cuisineCategory = document.querySelector("#category");
 
-    cuisineCategory.innerHTML = "";
     for (let i=0; i < data.meals.length; i++) {
         cuisineCategory.innerHTML += `<option value="${data.meals[i].strCategory}">${data.meals[i].strCategory}</option>`;
     }
@@ -154,16 +152,6 @@ function addInstructions() {
     id += 1;
 }
 
-// document.addEventListener("DOMContentLoaded", () => {
-//     displayCategory();
-//     displayArea();
-//     addInitialIngredient();
-
-//     if (document.querySelector("#addIngredients")) {
-//         addInitialIngredient();
-//     }
-// });
-
- displayCategory();
+displayCategory();
 displayArea();
 addInitialIngredient();
