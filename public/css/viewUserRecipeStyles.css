@@ -10,26 +10,6 @@ p {
     margin-left: 10px;
 }
 
-.subtitle {
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-style: normal;
-    margin-top: 6px;
-    font-weight: 100;
-    font-size: 15px;
-}
-
-#returnBtn {
-    color: #70c057;
-    text-decoration: none; 
-    font-weight: 300;
-}
-
-#returnBtn:hover {
-    text-decoration: underline;
-    font-weight: 400;
-}
-
 .recipe-grid-container {
     display: grid;
     grid-template-columns: 400px 882px auto;

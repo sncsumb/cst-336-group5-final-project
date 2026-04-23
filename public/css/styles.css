@@ -38,6 +38,24 @@ p {
     margin: 10px;
 }
 
+.subtitle {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    margin-top: 6px;
+    font-weight: 100;
+    font-size: 15px;
+}
+
+.btn-text {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+    font-size: 20px;
+    text-decoration: none;
+}
+
 main {
     display: flex;
     flex-direction: column;
@@ -78,6 +96,11 @@ nav {
 
 nav a {
     text-decoration: none;
+    color: #322D2D;
+}
+
+nav a:hover {
+    text-decoration: underline;
 }
 
 /* Header */
@@ -110,14 +133,37 @@ nav a {
     width: 1000px;
 }
 
+/* Buttons */
+
 .browse-btn {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding-left: 20px;
     background-color: #70C057;
+    border: 1px solid #83e944;
     color: white;
     border: none;
     width: 450px;
     height: 45px;
     border-radius: 10px;
     font-size: 20px;
+}
+
+.browse-btn:hover {
+    font-weight: 400;
+    text-decoration: underline;
+}
+
+#returnBtn {
+    color: #70c057;
+    text-decoration: none; 
+    font-weight: 300;
+}
+
+#returnBtn:hover {
+    text-decoration: underline;
+    font-weight: 400;
 }
 
 /* Description Section */
