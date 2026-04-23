@@ -338,7 +338,7 @@ app.get('/recipes/:id', async (req, res) => {
         const meal = mealData.meals ? mealData.meals[0] : null;
 
         if (!meal) {
-            return res.status(404).render('recipe', { meal: null, nutrition: null, error: 'Recipe not found.' });
+            return res.status(404).render('recipe', { meal: null, nutrition: null, reviews: [], recipeId: req.params.id, error: 'Recipe not found.' });
         }
 
         // ingredients from mealdb
@@ -384,11 +384,35 @@ app.get('/recipes/:id', async (req, res) => {
             }
         }
 
-        res.render('recipe', { meal, ingredients, nutrition, error: null });
+        // fetch reviews
+        let reviewSql = `
+            select r.*, u.userName
+            from user_reviews r
+            join users u on r.userId = u.userId
+            where r.recipeId = ?
+            order by r.dateCreated desc`;
+
+        const [reviewRows] = await pool.query(reviewSql, [mealId]);
+        res.render('recipe', { meal, ingredients, nutrition, reviews: reviewRows, recipeId: mealId, error: null });
     } catch (err) {
         console.error('Recipe page error:', err);
-        res.render('recipe', { meal: null, ingredients: [], nutrition: null, error: 'Failed to load recipe.' });
+        res.render('recipe', { meal: null, ingredients: [], nutrition: null, reviews: [], recipeId: mealId, error: 'Failed to load recipe.' });
     }
+});
+
+// Post Review Route
+app.post("/recipes/review", async function(req, res) {
+    if (!req.session.userId) {
+        return res.redirect('/sign-in');
+    }
+
+    const { recipeId, rating, comment } = req.body;
+    const userId = req.session.userId;
+
+    let sql = `INSERT INTO user_reviews (userId, recipeId, rating, comment) VALUES (?, ?, ?, ?)`;
+    await pool.query(sql, [userId, recipeId, rating, comment]);
+
+    res.redirect(`/recipes/${recipeId}`);
 });
 
 app.get("/dbTest", async(req, res) => {

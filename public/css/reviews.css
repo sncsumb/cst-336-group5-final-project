@@ -1,0 +1,108 @@
+.reviews-container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+}
+
+.leave-review-section {
+    background-color: #D9D9D9;
+    padding: 30px;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+}
+
+.leave-review-section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.rating-input {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.radio-item input[type="radio"] {
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+}
+
+.comment-input label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.comment-input textarea {
+    width: 100%;
+    max-width: 100%; 
+    height: 150px;
+    border: none;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: none;
+    box-sizing: border-box; 
+}
+
+.submit-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-submit-review {
+    background-color: #70C057;
+    color: white;
+    border: none;
+    padding: 15px 80px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.comments-display-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.comment-card {
+    margin-top: 20px;
+}
+
+.comment-card h3 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.rating-text {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.comment-body {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.comment-divider {
+    border: 0;
+    border-top: 1px solid #ccc;
+}
