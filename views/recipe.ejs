@@ -81,7 +81,6 @@
                     } else {
                         stepsArray = instructions.split('. ').map(s => s.trim() + '.').filter(s => s.trim() && s.length > 1);
                     }
-                    console.log("Steps array:", stepsArray);
                 %>
                 <% stepsArray.forEach((step, index) => { %>
                     <div class="step-item">
