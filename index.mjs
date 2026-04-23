@@ -75,7 +75,6 @@ app.post('/login', async (req, res) => {
             const match = await bcrypt.compare(password, rows[0].password);
             if (match) {
                 req.session.authenticated = true;
-                //req.session.user = rows[0]; rows[0] saves all information, including password
                 req.session.userId = rows[0].userId;
                 req.session.user = rows[0].userName;
                 return res.redirect('/userRecipes');
@@ -124,7 +123,6 @@ app.get('/userRecipes/new', async (req, res) => {
 // Add new recipe
 app.post('/userRecipes/new', async function (req, res) {
     let userId = req.session.userId; //obtain userId to display user specific recipes
-    console.log(userId);
     let recipeName = req.body.recipeName;
     let description = req.body.description;
     let area = req.body.area;
@@ -253,13 +251,10 @@ app.post('/userRecipes/edit', async function (req, res) {
 // View user recipes
 app.get("/userRecipes/view", async function (req, res) {
     let recipeId = req.query.recipeId; //receive recipe name when clicking on the recipe
-    console.log(recipeId);
     let sql = `SELECT *
       FROM user_recipes
       WHERE recipeId = ${recipeId}`;
     const [rows] = await pool.query(sql);
-    console.log(rows);
-    console.log(rows[0].ingredients[0]);
     res.render("viewUserRecipe", { "recipeInfo": rows });
 });
 

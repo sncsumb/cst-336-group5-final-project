@@ -91,22 +91,6 @@ p {
     display: block;
 }
 
-#img-container {
-    width: 400px;
-    height: 400px;
-    background-color: #70C057;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#image-header {
-    width: 100%;
-    max-width: 400px;
-    height: auto;
-    object-fit: cover;
-}
-
 .recipe-hero {
     background-color: #322D2D;
     color: white;
@@ -122,22 +106,6 @@ p {
     justify-content: space-between;
     padding: 0 20px;
     gap: 40px;
-}
-
-.recipe-title {
-    margin: 10px 0;
-    font-size: 42px;
-    
-}
-
-.recipe-title-area {
-    flex: 1;
-}
-
-.recipe-title-area h1 {
-    margin-bottom: 10px;
-    line-height: 1.2;
-    padding-left: 50px;
 }
 
 .recipe-meta-tags {
@@ -167,13 +135,4 @@ p {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-.recipe-content-container {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    gap: 40px;
-    max-width: 1300px;
-    margin: 0 auto 60px;
-    padding: 0 20px;
 }

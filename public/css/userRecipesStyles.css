@@ -313,9 +313,27 @@ button {
     border: 1px solid #83e944;
 }
 
+/* Validation Messages */
 .errorMessage {
     color: red;
     text-align: center;
     margin-top: 10px;
     font-size: 16px;
+}
+
+.validateMessage {
+    text-align: center;
+    color: #6eb740;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 12px;
+    height: 59px;
+    width: 394px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }

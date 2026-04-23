@@ -132,7 +132,7 @@ INSERT INTO `user_recipes` (`recipeId`, `recipeName`, `userId`, `description`, `
 "Add the cooked pasta into the sauce. Toss everything together until evenly coated. Ensure the pasta absorbs some of the sauce.",
 "Remove from heat and let it rest briefly. Serve hot with optional cheese on top. Enjoy immediately for best taste."
 ]',
-'', 'Italian','Pasta','Dinner'),
+'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', 'Italian','Pasta','Dinner'),
 (7, 'Berry Smoothie Bowl', 2, 'refreshing and healthy bowl',
 '[{"measurement": 1, "units": "cup", "ingredient": "mixed berries"},
 {"measurement": 1, "units": "cup", "ingredient": "yogurt"},
