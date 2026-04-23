@@ -10,29 +10,9 @@ p {
     margin-left: 10px;
 }
 
-.subtitle {
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-style: normal;
-    margin-top: 6px;
-    font-weight: 100;
-    font-size: 15px;
-}
-
-#returnBtn {
-    color: #70c057;
-    text-decoration: none; 
-    font-weight: 300;
-}
-
-#returnBtn:hover {
-    text-decoration: underline;
-    font-weight: 400;
-}
-
 .recipe-grid-container {
     display: grid;
-    grid-template-columns: 400px 900px auto;
+    grid-template-columns: 400px 882px auto;
     gap: 20px;
     padding: 10px;
     width: 100%;
@@ -76,12 +56,22 @@ p {
     width: 100%;
 }
 
+/* INSTRUCTIONS */
+
 #instructions {
     background-color: white;
     padding: 10px 20px;
+    border: 1px solid #322D2D;
+    border-radius: 12px;
 }
 
-/* TEXT */
+#instructions h2 {
+    margin-top: 5px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #70C057;
+}
+
+/* STEPS */
 #steps {
     color: #70C057;
     font-family: "Jost", sans-serif;
@@ -123,7 +113,6 @@ p {
     color: white;
     padding: 10px 0;
     width: 100%;
-    margin-bottom: 40px;
 }
 
 .recipe-hero-content {
@@ -188,49 +177,4 @@ p {
     max-width: 1300px;
     margin: 0 auto 60px;
     padding: 0 20px;
-}
-
-.nutrition-panel {
-    margin-top: 30px;
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.nutrition-panel h3 {
-    font-size: 24px;
-    margin-bottom: 5px;
-    color: #322D2D;
-}
-
-.nutrition-source {
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    color: #777;
-    margin-bottom: 15px;
-}
-
-.nutrition-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.nutrition-list li {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 0;
-    border-bottom: 1px dashed #eee;
-    font-family: "Inter", sans-serif;
-    font-size: 16px;
-}
-
-.nutrition-list li:last-child {
-    border-bottom: none;
-}
-
-.nutrition-list strong {
-    color: #70C057;
-    font-weight: 600;
 }

@@ -20,6 +20,33 @@
     text-align: center;
 }
 
+h4 {
+    font-size: 18px;
+    margin-bottom: -5px;
+}
+
+#user-recipe-title {
+    text-decoration: none;
+    color:#1a1a1a;
+}
+
+#user-edit-btn:hover,
+#user-recipe-title:hover {
+    text-decoration: underline;
+    color:#70C057;
+}
+
+#user-delete-btn,
+#user-edit-btn {
+    text-decoration: none;
+    color:#337cb8;
+}
+
+#user-delete-btn:hover {
+    text-decoration: underline;
+    color:#dc1919;
+}
+
 #recipe-updates {
     display: flex;
     flex-direction: row;

@@ -1,5 +1,5 @@
 <%- include('partials/header.ejs') %>
-<link rel="stylesheet" href="/css/viewRecipeStyles.css"/>
+<link rel="stylesheet" href="/css/viewUserRecipeStyles.css"/>
 <body>
     <main>
         <%- include('partials/nav.ejs') %>
@@ -7,7 +7,7 @@
         <section class="recipe-hero">
             <div class="recipe-hero-content">
                 <div id="header-text-container">
-                    <a href="/userRecipes" id="returnBtn" class="subtitle"> < Back to Recipes</a>
+                    <a href="/userRecipes" id="returnBtn" class="subtitle"> < Back to My Recipes</a>
                         <h1><%=recipeInfo[0].recipeName%></h1>
                         <div class="subtitle"><%=recipeInfo[0].description%></div>
 
