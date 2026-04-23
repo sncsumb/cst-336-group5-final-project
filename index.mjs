@@ -224,7 +224,7 @@ app.post('/userRecipes/edit', async function (req, res) {
     let ingredients = [];
     // Validate that at least one ingredient is added
     if (ingredientName.length == 0) {
-        return res.render("newUserRecipe", { ingredientMessage: "Add at least one ingredient" });
+        return res.render("newUserRecipe", { ingredientMessage: "Add at least one ingredient"});
     } else {
         for (let i = 0; i < ingredientName.length; i++) {
             ingredients.push({

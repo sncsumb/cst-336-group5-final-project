@@ -151,6 +151,25 @@ function addInstructions() {
     id += 1;
 }
 
+// Delete for prepopulated instructions
+document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("instrDeleteBtn")) {
+        const item = e.target.closest(".instruction-item");
+        if (item) {
+            item.remove();
+        }
+        updateStepNumbers(); 
+    }
+});
+
+//Update step numbers if any step has been deleted
+function updateStepNumbers() {
+    const steps = document.querySelectorAll(".steps-text");
+    steps.forEach((el, index) => {
+        el.textContent = `Step ${index + 1}:`;
+    });
+}
+
 displayCategory();
 displayArea();
 addInitialIngredient();

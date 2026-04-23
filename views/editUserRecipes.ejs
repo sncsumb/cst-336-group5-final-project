@@ -97,11 +97,12 @@
                             <div class="subscript">Add your recipe details below</div>
 
                             <% for (let i=0; i < recipeInfo[0].instructions.length; i++) { %>
-                                <div class="flex-container details-text">
+                                <div class="instruction-item flex-container details-text">
                                     <div id="steps">
                                         Steps:
                                     </div>
-                                    <textarea class="instructions-input" name="instructions"><%=recipeInfo[0].instructions[i]%></textarea>
+                                    <textarea class="instructions-input" name="instructions[]"><%=recipeInfo[0].instructions[i]%></textarea>
+                                    <button type="button" class="instrDeleteBtn">Delete</button>
                                 </div>
                             <% } %>
 

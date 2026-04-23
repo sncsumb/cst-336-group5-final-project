@@ -33,10 +33,10 @@ CREATE TABLE `user_recipes` (
 `type` varchar(100) COLLATE utf8_unicode_ci NOT NULL,
 `dateCreated` DATETIME DEFAULT CURRENT_TIMESTAMP,
 PRIMARY KEY (`recipeId`),
-CONSTRAINT fk_user_recipes_user FOREIGN KEY (`userId`) 
-REFERENCES `users`(`userId`)
+CONSTRAINT fk_name FOREIGN KEY (userId) 
+REFERENCES users(id)
 ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 INSERT INTO `user_recipes` (`recipeId`, `recipeName`, `userId`, `description`, `ingredients`, `instructions`, `image`, `area`, `category`, `type`) VALUES
 (1, 'Garlic Butter Chicken', 1, 'a rich and savory chicken dish',
 '[{"measurement": 2, "units": "pieces", "ingredient": "chicken breast"},
