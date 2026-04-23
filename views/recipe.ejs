@@ -16,37 +16,34 @@
         </div>
     
     <% } else { %>
-        <section class="recipe-hero">
-            <div class="recipe-hero-content">
-                <div class="recipe-title-area">
-                    <a href="/recipes" style="color: #70c057; text-decoration: none; font-weight: 600;">Back to Recipes</a>
-                    <h1 class="recipe-title"><%= meal.strMeal %></h1>
-
-                    <div class="recipe-meta-tags">
-                        <% if (meal.strCategory) { %><span class="tag"><%= meal.strCategory %></span><% } %>
-                        <% if (meal.strArea) { %><span class="tag"><%= meal.strArea %></span><% } %>
-                    </div>
-
-                    <% if (meal.strYoutube) { %>
-                        <div style="margin-top: 25px;">
-                            <a href="<%= meal.strYoutube %>" target="_blank" class="browse-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; width: 200px;">Watch on Youtube</a>
-                        </div>
-                    <% } %>
-                </div>
-
+        <section class="recipe-content-container">
+            <div class="recipe-hero-card">
+                <a href="/recipes" class="clear-btn">Back to Recipes</a>
                 <div class="recipe-main-img-container">
                     <img src="<%= meal.strMealThumb %>" alt="<%= meal.strMeal %>" />
                 </div>
-            </div>
-        </section>
 
-        <section class="recipe-content-container">
+                <h1 class="recipe-title"><%= meal.strMeal %></h1>
+
+                <div class="recipe-meta-tags">
+                    <% if (meal.strCategory) { %>
+                        <span class="tag"><%= meal.strCategory %></span>
+                    <% } %>
+                    <% if (meal.strArea) { %>
+                        <span class="tag"><%= meal.strArea %></span>
+                    <% } %>
+                </div>
+
+                <% if (meal.strYoutube) { %>
+                    <a href="<%= meal.strYoutube %>" target="_blank" class="youtube-btn">Watch on YouTube</a>
+                <% } %>
+            </div>
             <aside id="ingredients">
                 <h2>Ingredients</h2>
                 <ul class="ingredients-list">
                     <% ingredients.forEach(item => { %>
                         <li>
-                            <strong><%= item.measurement %></strong> <%= item.ingredient %>
+                            <%= item.measure %> <%= item.ingredient %>
                         </li>
                     <% }); %>
                 </ul>
@@ -67,23 +64,37 @@
 
             <article id="instructions">
                 <h2>Instructions</h2>
-                <% if (meal.strInstructions) { %>
-                    <% const steps = meal.strInstructions.split('\r\n').filter(s => s.trim()); %>
-                    <% steps.forEach((step, index) => { %>
-                        <div class="step-item">
-                            <span class="step-number">Step <%= index + 1 %></span>
-                            <p><%= step %></p>
-                        </div>
-                    <% }) %>
-                <% } else {%>
-                    <p>No instructions available.</p>
-                <% } %>
+                <%
+                    const instructions = meal.strInstructions.trim();
+                    let stepsArray = [];
+
+                    if (instructions.includes('\r\n\r\n')) {
+                        stepsArray = instructions.split('\r\n\r\n').filter(s => {
+                            const trimmed = s.trim();
+                            return trimmed && !trimmed.startsWith('STEP');
+                        });
+                    } else if (instructions.includes('\r\n')) {
+                         stepsArray = instructions.split('\r\n').filter(s => {
+                            const trimmed = s.trim();
+                            return trimmed && !trimmed.startsWith('STEP');
+                         });    
+                    } else {
+                        stepsArray = instructions.split('. ').map(s => s.trim() + '.').filter(s => s.trim() && s.length > 1);
+                    }
+                    console.log("Steps array:", stepsArray);
+                %>
+                <% stepsArray.forEach((step, index) => { %>
+                    <div class="step-item">
+                        <span class="step-number">Step <%= index + 1 %></span>
+                        <p><%= step %></p>
+                    </div>
+                <% }) %>
             </article>
         </section>
-    <% } %>
+    <% } %> 
 </main>
 
 <%- include('partials/footer') %>
 <link rel="stylesheet" href="/css/viewRecipeStyles.css">
-<script src="/js/recipe.js"></script>
+<script src="/js/script.js"></script>
 </body>
