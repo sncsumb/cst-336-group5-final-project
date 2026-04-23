@@ -4,46 +4,54 @@
     <main>
         <%- include('partials/nav.ejs') %>
 
-        <!-- Header -->
-        <div class="header-container">
-            <div id="header-text-container">
-                <h1><%=recipeInfo[0].recipeName%></h1>
-                <p><%=recipeInfo[0].description%></p>
-            </div>
-            <div class="img-container">
-                <img src="<%= recipeInfo[0].image %>" class="image-header">
-            </div>
-        </div>
+        <section class="recipe-hero">
+            <div class="recipe-hero-content">
+                <div id="header-text-container">
+                    <a href="/userRecipes" id="returnBtn" class="subtitle"> < Back to Recipes</a>
+                        <h1><%=recipeInfo[0].recipeName%></h1>
+                        <div class="subtitle"><%=recipeInfo[0].description%></div>
 
-        <div class="recipe-grid-container">
-            <div id="ingredients" class="recipe-grid-items">
+                    <div class="recipe-meta-tags">
+                        <span class="tag"><%=recipeInfo[0].area%></span>
+                        <span class="tag"><%=recipeInfo[0].category%></span>
+                    </div>
+                </div>
+
+                <div class="recipe-main-img-container">
+                    <img src="<%= recipeInfo[0].image %>" alt="<%=recipeInfo[0].recipeName%>" />
+                </div>
+            </div>
+        </section>
+
+        <section class="recipe-grid-container">
+            <aside id="ingredients">
                 <h2>Ingredients</h2>
-                <hr>
+                <ul class="ingredients-list">
                     <% for (ingredient of recipeInfo[0].ingredients) { %>
                         <div class="flex-container">
-                            <p>
+                            <li>
                                 <%=ingredient.measurement%>
                                 <%=ingredient.units%>
                                 <%=ingredient.ingredient%>
-                            </p>
+                            </li>
                             <br>
                         </div>
                     <% } %>
-            </div>
+                </ul>
+            </aside>
 
-            <div id="instructions" class="recipe-grid-items">
+            <article id="instructions">
                 <h2>Instructions</h2>
-                <hr>
                 <% for (let i=0; i < recipeInfo[0].instructions.length; i++) { %>
-                    <div class="flex-container">
-                        <div id="steps"><%=i+1%>.</div>
-                        <p><%=recipeInfo[0].instructions[i]%><p>
-                        <br>
-                    </div>
+                        <div class="step-number">Step <%=i+1%><br></div>
+                        <p id="user-instructions"><%=recipeInfo[0].instructions[i]%><p>
                 <% } %>
             </div>
         </div>
-
+        </section>
     </main>
+
+    <%- include('partials/footer') %>
+
 </body>
 </html>

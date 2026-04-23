@@ -6,6 +6,7 @@ h1 {
     font-style: normal;
     font-size: 48px;
     margin-bottom: -15px;
+    margin-top: -5px;
 }
 
 h2 {
@@ -15,6 +16,7 @@ h2 {
     font-style: normal;
     font-size: 30px;
     letter-spacing: 10%;
+    margin-top: -5px;
 }
 
 h3 {
@@ -24,6 +26,7 @@ h3 {
     font-style: normal;
     font-size: 36px;
     margin-bottom: -10px;
+    margin-top: -5px;
 }
 
 p {
@@ -32,12 +35,13 @@ p {
     font-weight: 400;
     font-style: normal;
     font-size: 20px;
+    margin: 10px;
 }
 
 main {
     display: flex;
     flex-direction: column;
-    justify-items: center;
+    justify-content: center;
     align-items: center;
     max-width: 100%;
     gap: 50px;
@@ -84,14 +88,14 @@ nav a {
     background-color: #322D2D;
     max-width: 100%;
 }
+
 #header-text-container {
     display: flex;
     flex-direction: column;
     justify-content: center;
     color: white;
-    width: 900px;
-    margin-left: 75px;
-    margin-bottom: 60px;
+    width: 800px;
+    margin-left: 50px;
 }
 
 .image-header {
@@ -104,7 +108,6 @@ nav a {
 
 .image-header img {
     width: 1000px;
-    /* height: auto; */
 }
 
 .browse-btn {
@@ -116,6 +119,7 @@ nav a {
     border-radius: 10px;
     font-size: 20px;
 }
+
 /* Description Section */
 .description-container {
     display: flex;
@@ -127,7 +131,9 @@ nav a {
 .description-item {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
+    justify-content: center;
     border: 1px solid #322D2D;
     text-align: center;
     border-radius: 10px;
@@ -194,4 +200,22 @@ nav a {
 .logout-link {
     border-top: 1px solid #c0c0c0;
     margin-top: 5px;
+}
+
+/* Footer */
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #322D2D;
+    color: white;
+    text-align: center;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 15px;
+    margin-top: 10px;
+    margin-top: 70px;
+    height: 50px;
 }

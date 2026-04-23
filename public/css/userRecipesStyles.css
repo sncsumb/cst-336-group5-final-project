@@ -10,6 +10,7 @@ h3 {
     font-style: normal;
     font-size: 30px;
     margin-top: -10px;
+    margin-bottom: -2px;
 }
 
 .sub-header {
@@ -22,7 +23,7 @@ h3 {
     margin-bottom: 30px;
 }
 
-.subscript{
+.subscript {
     font-family: "Roboto Flex", sans-serif;
     font-optical-sizing: auto;
     font-weight: 200;
@@ -50,15 +51,17 @@ h3 {
     gap:10px;
     background-color: #D9D9D9;
     width: 100%;
+    padding-top: 40px;
 }
 
 .details-container {
     background-color: white;
     display: flex;
     flex-direction: column;
-    /* justify-content: space-evenly; */
     width: 1040px;
     padding: 45px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 .details-items {
@@ -74,11 +77,25 @@ h3 {
 .user-container {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     background-color: #322D2D;
     width: 100%;
     height: 100px;
+}
+
+.user-container form {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.control-items {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
 }
 
 /* USER INPUT */
@@ -89,7 +106,10 @@ input {
     background-color: #D9D9D9;
     border: none;
     margin: auto;
-    margin-bottom:20px;
+    margin-bottom:10px;
+    margin-top: 5px;
+    padding-left: 10px;
+    font-size: 15px;
 }
 
 input[type="radio"] {
@@ -102,12 +122,15 @@ input[type="radio"] {
     display: flex;
     flex-direction: row;
     margin-top:10px;
+    align-items: center;
 }
 
 select {
     width: 500px;
     height: 37px;
     margin: auto;
+    margin-bottom: 10px;
+    margin-top: 10px;
     background-color: #D9D9D9;
     border: none;
     font-size: 17px;
@@ -115,18 +138,18 @@ select {
 }
 
 option {
-    font-size: 20px;
+    font-size: 16px;
 }
 
 #dropdown-container {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    margin-bottom: 20px;
+    margin-bottom: 0px;
 }
 
 /* INGREDIENTS CONTAINER */
-#ingredients-container {
+.ingredients-container {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -136,7 +159,6 @@ option {
 #ingredients-container div {
     display: flex;
     flex-direction: column;
-    /* justify-content: space-evenly; */
 }
 
 .ingredients-input {
@@ -144,8 +166,19 @@ option {
 }
 
 #measurements {
-    width: 300px;
-    margin-top: -2px;
+    width: 312px;
+}
+
+.ingredients-row {
+  display: flex;
+  flex-direction: row;
+  align-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.ingredients-items {
+    margin-top:10px;
 }
 
 /* MISC */
@@ -157,5 +190,96 @@ hr {
 button {
     width: 300px;
     height: 40px;
+    /* margin: auto; */
+}
+
+.instrDeleteBtn,
+.deleteBtn {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-size:16px;
+    text-align: center;
+    margin-top: -10px;
+}
+
+.instrDeleteBtn {
+    text-align: left;
+}
+
+.instrDeleteBtn:hover,
+.deleteBtn:hover,
+.addBtn:hover,
+.submitBtn:hover,
+.cancelBtn:hover,
+.ctrlSubmitBtn:hover,
+.ctrlCancelBtn:hover {
+    text-decoration: underline;
+}
+
+.addBtn {
+    cursor: pointer;
+    margin-top: 25px;
+    background-color: #322D2D;
+    color: white;
+    border-radius: 10px;
+}
+
+.addBtn:hover {
+    background-color: #6C6B6B;
+    text-decoration: underline;
+}
+
+.addBtn,
+.submitBtn,
+.cancelBtn,
+.ctrlSubmitBtn,
+.ctrlCancelBtn {
+    display: block;
     margin: auto;
+    margin-top: 24px;
+    cursor: pointer;
+}
+
+.cancelBtn {
+    text-decoration: none;
+    margin: auto;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.ctrlCancelBtn {
+    text-decoration: none;
+    text-align: center;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    color: white;
+}
+
+.submitBtn,
+.ctrlSubmitBtn {
+    margin-top: 30px;
+    background-color: #70C057;
+    color: white;
+    border-radius: 5px;
+    border: 1px solid #6eb740;
+    border-radius: 5px;
+    width: 150px;
+    height: 50px;
+    font-size: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.ctrlSubmitBtn {
+    margin-top: 0;
+    border: 1px solid #83e944;
+}
+
+.errorMessage {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 16px;
 }
