@@ -97,17 +97,17 @@
                             <div class="subscript">Add your recipe details below</div>
 
                             <% for (let i=0; i < recipeInfo[0].instructions.length; i++) { %>
-                                <div class="flex-container details-text">
+                                <div class="instruction-item flex-container details-text">
                                     <div id="steps">
                                         Steps:
                                     </div>
-                                    <input type="text" name="instructions" value="<%=recipeInfo[0].instructions[i]%>">
-                                        <!-- <button class="deleteBtn">Delete</button><br> -->
+                                    <textarea class="instructions-input" name="instructions[]"><%=recipeInfo[0].instructions[i]%></textarea>
+                                    <button type="button" class="instrDeleteBtn">Delete</button>
                                 </div>
-                                <% } %>
+                            <% } %>
 
-                                    <div id="addInstructions"></div>
-                                    <button type="button" id="addInstructionsBtn" class="addBtn">Add more instructions</button>
+                            <div id="addInstructions"></div>
+                            <button type="button" id="addInstructionsBtn" class="addBtn">Add more instructions</button>
                         </div>
 
                         <div class="details-text"> 
@@ -117,6 +117,6 @@
                 </form>
             </div>
         </main>
-    <%- include('partials/footer') %>
+        <%- include('partials/footer') %>
         <script src="/js/userRecipesScripts.js"></script>
     </body>

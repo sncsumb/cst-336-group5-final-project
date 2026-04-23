@@ -19,6 +19,13 @@
                 </div>
 
                 <div id="main-container">
+                    <div class="validateMessage">
+                    <% if (typeof message !="undefined" ){ %>
+                        <h3>
+                            <%= message %>
+                        </h3>
+                    <% } %>
+                        </div>
                     <h2>Recipe Details</h2>
                     <div class="sub-header">Please add your recipe details, ingredients, and instructions below</div>
 
@@ -76,7 +83,7 @@
                                 <div class="errorMessage details-text">
                                     <%= ingredientMessage %>
                                 </div>
-                                <% } %>
+                            <% } %>
                         </div>
 
                         <hr>
@@ -93,11 +100,6 @@
                             <button type="submit" class="submitBtn">Add Recipe</button>
                             <a href="/userRecipes" class="cancelBtn">Cancel</a>
                         </div>
-                        <% if (typeof message !="undefined" ){ %>
-                            <h3>
-                                <%= message %>
-                            </h3>
-                            <% } %>
                     </form>
                 </div>
             </div>

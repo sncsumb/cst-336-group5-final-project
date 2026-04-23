@@ -19,17 +19,35 @@
                 </div>
 
                 <!-- List User Recipes -->
-                <div id="recipe-container">
+                <!-- <div id="recipe-container"> -->
+                    <!-- <% for (i=0; i < userRecipes.length; i++) { %> -->
+                        <!-- <div id="recipe-items"> -->
+                            <!-- <a href="/userRecipes/view?recipeId=<%=userRecipes[i].recipeId%>" id="user-recipe-title"> -->
+                                <!-- <h4><%=userRecipes[i].recipeName%></h4> -->
+                                    <!-- <img src="<%= userRecipes[i].image%>" id="recipe-img"><br> -->
+                                    <!-- <div id="recipe-updates"> -->
+                                        <!-- <a href="/userRecipes/edit?recipeId=<%=userRecipes[i].recipeId%>" id="user-edit-btn">Edit</a> -->
+                                        <!-- | -->
+                                        <!-- <a href="/userRecipes/delete?recipeId=<%=userRecipes[i].recipeId%>" id="user-delete-btn">Delete</a> -->
+                                    <!-- </div> -->
+                        <!-- </div> -->
+                        <!-- <% } %> -->
+                <!-- </div> -->
+
+                <div class="recipe-grid" id="recipeGrid">
                     <% for (i=0; i < userRecipes.length; i++) { %>
-                        <div id="recipe-items">
-                            <a href="/userRecipes/view?recipeId=<%=userRecipes[i].recipeId%>" id="user-recipe-title">
+                        <div class="recipe-card">
+                            <a href="/userRecipes/view?recipeId=<%=userRecipes[i].recipeId%>" class="user-recipe-title">
                                 <h4><%=userRecipes[i].recipeName%></h4>
-                                    <img src="<%= userRecipes[i].image%>" id="recipe-img"><br>
-                                    <div id="recipe-updates">
-                                        <a href="/userRecipes/edit?recipeId=<%=userRecipes[i].recipeId%>" id="user-edit-btn">Edit</a>
-                                        |
-                                        <a href="/userRecipes/delete?recipeId=<%=userRecipes[i].recipeId%>" id="user-delete-btn">Delete</a>
-                                    </div>
+                                <div class="recipe-card-img-wrapper">
+                                    <img src="<%= userRecipes[i].image%>" class="recipe-card-img" loading="lazy"><br>
+                                </div>
+                                <div id="recipe-updates" class="control-text">
+                                    <a href="/userRecipes/edit?recipeId=<%=userRecipes[i].recipeId%>" id="user-edit-btn">Edit</a>
+                                    |
+                                    <a href="/userRecipes/delete?recipeId=<%=userRecipes[i].recipeId%>" id="user-delete-btn">Delete</a>
+                                </div>
+                            </a>
                         </div>
                         <% } %>
                 </div>

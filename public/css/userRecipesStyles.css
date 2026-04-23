@@ -42,6 +42,14 @@ h3 {
     color: #000;
 }
 
+.steps-text {
+    font-family: "Roboto Flex", sans-serif !important;
+    font-optical-sizing: auto !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-size: 18px !important;
+}
+
 /* GENERAL LAYOUT */
 #main-container {
     display: flex;
@@ -96,6 +104,10 @@ h3 {
     align-items: center;
     justify-content: center;
     gap: 20px;
+}
+
+.flex-container {
+    margin-top: 10px;
 }
 
 /* USER INPUT */
@@ -181,6 +193,29 @@ option {
     margin-top:10px;
 }
 
+/* INSTRUCTIONS */
+.instructions-input {
+    font-family: "Roboto Flex", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+    font-size: 15px;
+    color: #000;
+    height: 200px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    line-height: 20px;
+}
+
+textarea {
+    background-color: #D9D9D9;
+    border: none;
+    text-align: left;
+    vertical-align: top;
+    font-family: inherit;
+}
+
 /* MISC */
 hr {
     margin-top: 50px;
@@ -248,6 +283,7 @@ button {
     margin-top: 15px;
     margin-bottom: 20px;
     text-align: center;
+    color: #337CB8;
 }
 
 .ctrlCancelBtn {
@@ -277,9 +313,27 @@ button {
     border: 1px solid #83e944;
 }
 
+/* Validation Messages */
 .errorMessage {
     color: red;
     text-align: center;
     margin-top: 10px;
     font-size: 16px;
+}
+
+.validateMessage {
+    text-align: center;
+    color: #6eb740;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 12px;
+    height: 59px;
+    width: 394px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }

@@ -6,8 +6,9 @@ document.querySelector("#addInstructionsBtn").addEventListener("click", addInstr
 let id = 0;
 
 // Course Type
-const measurementsArray = ["tsp", "tbsp", "fl oz", "cups", "pt", "qt", "gal", "ml",
-    "l", "dl", "oz", "lb", "g", "kg", "mg", "pinch", "handful"];
+const measurementsArray = ["tsp", "tbsp", "fl oz", "cups", "cup", "pt", "qt", "gal", "ml",
+    "l", "dl", "oz", "lb", "g", "kg", "mg", 
+    "pinch", "handful", "pieces", "whole", "cloves", "slices", "large", "medium", "small", "fillets"];
 
 // Display Cuisine Area
 async function displayArea() {
@@ -138,8 +139,8 @@ function addInstructions() {
     const div = document.createElement("div");
     const instructionsId = `instructions-${id}`;
 
-    div.innerHTML += `Step:<br>
-        <input type="text" name="instructions[]" id="instructionsInput" required>
+    div.innerHTML += `<div class="steps-text">Step:</div>
+        <textarea class="instructions-input" name="instructions[]" id="instructionsInput" required></textarea>
         <button id="deleteInstructions-${instructionsId}" class="instrDeleteBtn">Delete</button>`;
     instructions.appendChild(div);
 
@@ -148,6 +149,25 @@ function addInstructions() {
         div.remove();
     })
     id += 1;
+}
+
+// Delete for prepopulated instructions
+document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("instrDeleteBtn")) {
+        const item = e.target.closest(".instruction-item");
+        if (item) {
+            item.remove();
+        }
+        updateStepNumbers(); 
+    }
+});
+
+//Update step numbers if any step has been deleted
+function updateStepNumbers() {
+    const steps = document.querySelectorAll(".steps-text");
+    steps.forEach((el, index) => {
+        el.textContent = `Step ${index + 1}:`;
+    });
 }
 
 displayCategory();
