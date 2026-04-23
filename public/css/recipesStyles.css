@@ -1,11 +1,40 @@
 /* CSS FOR USER RECIPES */
+/* TEXT */
+h4 {
+    font-family: "Jost", sans-serif;
+    font-optical-sizing: auto;
+    font-weight:600;
+    font-style: normal;
+    font-size: 18px;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
 #recipe-container {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: start;
     flex-wrap: wrap;
     gap: 33px;
     max-width: 100%;
+}
+
+.user-container-text {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 15px;
+    color:white;
+}
+
+.control-text {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 15px;
+    margin: 10px;
 }
 
 #recipe-items {
@@ -20,37 +49,17 @@
     text-align: center;
 }
 
-h4 {
-    font-size: 18px;
-    margin-bottom: -5px;
-}
-
-#user-recipe-title {
+.user-recipe-title {
     text-decoration: none;
     color:#1a1a1a;
-}
-
-#user-edit-btn:hover,
-#user-recipe-title:hover {
-    text-decoration: underline;
-    color:#70C057;
-}
-
-#user-delete-btn,
-#user-edit-btn {
-    text-decoration: none;
-    color:#337cb8;
-}
-
-#user-delete-btn:hover {
-    text-decoration: underline;
-    color:#dc1919;
 }
 
 #recipe-updates {
     display: flex;
     flex-direction: row;
     gap: 20px;
+    margin-bottom: 10px;
+    margin-top: 10px;
 }
 
 #recipe-img {
@@ -103,20 +112,30 @@ h4 {
     text-decoration: underline;
 }
 
+/* Buttons and Links */
+h4:hover,
+#user-edit-btn:hover,
+#user-recipe-title:hover {
+    text-decoration: underline;
+    color:#70C057;
+}
+
+#user-delete-btn,
+#user-edit-btn {
+    text-decoration: none;
+    color:#337CB8;
+}
+
+#user-delete-btn:hover {
+    text-decoration: underline;
+    color:#dc1919;
+}
+
 input {
     width: 300px;
     height: 30px;
     border: none;
     border-radius: 3px;
-}
-
-.user-container-text {
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 15px;
-    color:white;
 }
 /* END CSS FOR USER RECIPES */
 

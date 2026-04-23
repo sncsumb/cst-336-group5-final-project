@@ -139,8 +139,8 @@ function addInstructions() {
     const div = document.createElement("div");
     const instructionsId = `instructions-${id}`;
 
-    div.innerHTML += `Step:<br>
-        <input type="text" name="instructions[]" id="instructionsInput" required>
+    div.innerHTML += `<div class="steps-text">Step:</div>
+        <textarea class="instructions-input" name="instructions[]" id="instructionsInput" required></textarea>
         <button id="deleteInstructions-${instructionsId}" class="instrDeleteBtn">Delete</button>`;
     instructions.appendChild(div);
 

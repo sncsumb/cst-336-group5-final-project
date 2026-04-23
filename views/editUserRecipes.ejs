@@ -101,13 +101,12 @@
                                     <div id="steps">
                                         Steps:
                                     </div>
-                                    <input type="text" name="instructions" value="<%=recipeInfo[0].instructions[i]%>">
-                                        <!-- <button class="deleteBtn">Delete</button><br> -->
+                                    <textarea class="instructions-input" name="instructions"><%=recipeInfo[0].instructions[i]%></textarea>
                                 </div>
-                                <% } %>
+                            <% } %>
 
-                                    <div id="addInstructions"></div>
-                                    <button type="button" id="addInstructionsBtn" class="addBtn">Add more instructions</button>
+                            <div id="addInstructions"></div>
+                            <button type="button" id="addInstructionsBtn" class="addBtn">Add more instructions</button>
                         </div>
 
                         <div class="details-text"> 
