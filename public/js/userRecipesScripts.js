@@ -6,8 +6,9 @@ document.querySelector("#addInstructionsBtn").addEventListener("click", addInstr
 let id = 0;
 
 // Course Type
-const measurementsArray = ["tsp", "tbsp", "fl oz", "cups", "pt", "qt", "gal", "ml",
-    "l", "dl", "oz", "lb", "g", "kg", "mg", "pinch", "handful"];
+const measurementsArray = ["tsp", "tbsp", "fl oz", "cups", "cup", "pt", "qt", "gal", "ml",
+    "l", "dl", "oz", "lb", "g", "kg", "mg", 
+    "pinch", "handful", "pieces", "whole", "cloves", "slices", "large", "medium", "small", "fillets"];
 
 // Display Cuisine Area
 async function displayArea() {
